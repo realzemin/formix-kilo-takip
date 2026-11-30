@@ -145,6 +145,315 @@
             color: var(--orange-primary);
         }
 
+        .header-share-btn {
+            background: linear-gradient(135deg, #FFF7ED, #FFEDD5);
+            border: 1.5px solid rgba(238, 77, 45, 0.4);
+            color: var(--orange-primary);
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            padding: 0;
+            box-shadow: 0 2px 6px rgba(238, 77, 45, 0.15);
+        }
+        .header-share-btn:active {
+            transform: scale(0.92);
+            background: #FED7AA;
+        }
+        .header-avatar-btn {
+            overflow: hidden;
+            position: relative;
+            padding: 0;
+        }
+        .header-avatar-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+
+        /* Top Daily Weight Card (Ekranın Başında) */
+        .top-weight-entry-card {
+            background: linear-gradient(135deg, #FFFFFF, #FFF9F5);
+            border: 1.5px solid rgba(238, 77, 45, 0.28);
+            border-radius: 18px;
+            padding: 14px 16px;
+            margin-bottom: 12px;
+            box-shadow: 0 4px 14px rgba(238, 77, 45, 0.08);
+        }
+        .top-weight-header-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+        .top-weight-title-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .top-weight-icon {
+            font-size: 20px;
+            background: #FFF0EB;
+            width: 32px;
+            height: 32px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .top-weight-main-title {
+            font-size: 13.5px;
+            font-weight: 800;
+            color: var(--text-title);
+        }
+        .top-weight-date {
+            font-size: 11px;
+            color: var(--text-sub);
+            font-weight: 600;
+        }
+        .top-weight-status-badge {
+            font-size: 10.5px;
+            font-weight: 800;
+            padding: 3px 9px;
+            border-radius: 12px;
+            background: #EFF6FF;
+            color: #2563EB;
+            border: 1px solid #BFDBFE;
+        }
+        .top-weight-status-badge.saved {
+            background: #ECFDF5;
+            color: #059669;
+            border-color: #A7F3D0;
+        }
+        .top-weight-controls-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+        .btn-weight-step {
+            width: 40px;
+            height: 44px;
+            border-radius: 12px;
+            border: 1.5px solid var(--border-light);
+            background: #FFFFFF;
+            color: var(--text-title);
+            font-size: 20px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        .btn-weight-step:active {
+            transform: scale(0.92);
+            background: #F1F5F9;
+        }
+        .top-weight-input-box {
+            flex: 1;
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+        .top-weight-input-field {
+            width: 100%;
+            height: 44px;
+            background: #FFFFFF;
+            border: 2px solid rgba(238, 77, 45, 0.35);
+            border-radius: 12px;
+            text-align: center;
+            font-size: 22px;
+            font-weight: 900;
+            color: var(--orange-primary);
+            padding: 0 35px 0 10px;
+            outline: none;
+            box-sizing: border-box;
+            transition: border-color 0.2s;
+        }
+        .top-weight-input-field:focus {
+            border-color: var(--orange-primary);
+            box-shadow: 0 0 0 3px rgba(238, 77, 45, 0.15);
+        }
+        .top-weight-unit-label {
+            position: absolute;
+            right: 12px;
+            font-size: 13px;
+            font-weight: 800;
+            color: var(--text-sub);
+            pointer-events: none;
+        }
+        .btn-top-save-action {
+            height: 44px;
+            padding: 0 16px;
+            border-radius: 12px;
+            border: none;
+            background: var(--gradient-flame);
+            color: #FFFFFF;
+            font-size: 14px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+            box-shadow: var(--shadow-flame);
+            transition: all 0.15s;
+            white-space: nowrap;
+        }
+        .btn-top-save-action:active {
+            transform: scale(0.94);
+        }
+        .top-weight-sub-actions {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 11px;
+            color: var(--text-sub);
+            padding-top: 4px;
+        }
+        .top-detailed-link {
+            color: var(--orange-primary);
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        /* Home Share Card (MüzikCepte Stili) */
+        .home-share-card {
+            background: linear-gradient(135deg, rgba(255, 87, 34, 0.08), rgba(245, 158, 11, 0.12));
+            border: 1.5px solid rgba(255, 87, 34, 0.25);
+            border-radius: 18px;
+            padding: 14px 16px;
+            margin: 14px 0;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            transition: transform 0.18s ease, border-color 0.18s ease;
+        }
+        .home-share-card:active {
+            transform: scale(0.98);
+            border-color: var(--orange-primary);
+        }
+        .home-share-icon-wrap {
+            width: 44px;
+            height: 44px;
+            border-radius: 14px;
+            background: #FFFFFF;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 3px 10px rgba(255, 87, 34, 0.15);
+            flex-shrink: 0;
+        }
+        .home-share-info {
+            flex: 1;
+            min-width: 0;
+        }
+        .home-share-badge {
+            display: inline-block;
+            font-size: 9.5px;
+            font-weight: 800;
+            color: #C2410C;
+            background: #FFEDD5;
+            padding: 2px 7px;
+            border-radius: 6px;
+            margin-bottom: 2px;
+        }
+        .home-share-info h4 {
+            margin: 0;
+            font-size: 14px;
+            font-weight: 800;
+            color: var(--text-title);
+        }
+        .home-share-info p {
+            margin: 2px 0 0;
+            font-size: 11.5px;
+            color: var(--text-sub);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .home-share-action {
+            padding: 8px 12px;
+            background: var(--gradient-flame);
+            color: #FFFFFF;
+            border: none;
+            border-radius: 10px;
+            font-size: 12px;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: var(--shadow-flame);
+            flex-shrink: 0;
+        }
+
+        /* Profile Avatar Photo Styles */
+        .profile-avatar-wrapper {
+            position: relative;
+            display: inline-block;
+            cursor: pointer;
+            margin: 0 auto 8px;
+        }
+        .avatar-circle {
+            width: 76px;
+            height: 76px;
+            border-radius: 50%;
+            background: var(--gradient-flame);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 34px;
+            box-shadow: var(--shadow-flame);
+            color: #FFF;
+            overflow: hidden;
+            border: 3px solid #FFFFFF;
+            position: relative;
+        }
+        .avatar-img-photo {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+        .avatar-camera-badge {
+            position: absolute;
+            bottom: -2px;
+            right: -2px;
+            background: #FFFFFF;
+            border: 1.5px solid var(--border-light);
+            border-radius: 50%;
+            width: 26px;
+            height: 26px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+        }
+        .btn-avatar-action {
+            background: #FFFFFF;
+            border: 1px solid var(--border-light);
+            color: var(--text-title);
+            font-size: 11.5px;
+            font-weight: 700;
+            padding: 5px 11px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        .btn-avatar-action:active {
+            background: #F1F5F9;
+        }
+        .btn-avatar-action.remove {
+            color: #EF4444;
+            border-color: #FECACA;
+            background: #FEF2F2;
+        }
+
         /* Container & Tabs */
         .page-content {
             padding: 14px 14px 10px 14px;
@@ -1578,17 +1887,28 @@
 
     <!-- Header -->
     <header class="app-header">
-        <div class="brand-box">
-            <img src="logo.png" class="brand-logo-img" alt="Kilo App">
+        <div class="brand-box" onclick="switchNavTab('dashboard')">
+            <img src="logo.png" class="brand-logo-img" alt="KiloApp">
             <div>
-                <span class="brand-name">Kilo App</span>
+                <span class="brand-name">KiloApp</span>
             </div>
             <span class="brand-tag">PRO</span>
         </div>
         <div class="header-actions">
-            <button class="header-btn highlight" onclick="shareAppGeneral()" title="Paylaş">📲</button>
+            <button class="header-share-btn" onclick="shareAppGeneral()" title="KiloApp'i Paylaş">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="18" cy="5" r="3"></circle>
+                    <circle cx="6" cy="12" r="3"></circle>
+                    <circle cx="18" cy="19" r="3"></circle>
+                    <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+                    <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+                </svg>
+            </button>
             <button class="header-btn" onclick="openAddModal()" title="Kilo Ekle">➕</button>
-            <button class="header-btn" onclick="switchNavTab('profile')" title="Profil">👤</button>
+            <button class="header-btn header-avatar-btn" onclick="switchNavTab('profile')" title="Profil">
+                <span id="headerAvatarEmoji">👤</span>
+                <img id="headerAvatarImg" class="header-avatar-img" src="" style="display:none;" alt="Profil">
+            </button>
         </div>
     </header>
 
@@ -1597,6 +1917,38 @@
 
         <!-- ================= TAB 1: DASHBOARD (ÖZET) ================= -->
         <section id="tab-dashboard" class="tab-view active">
+
+            <!-- 🚀 GÜNLÜK KİLO HIZLI GİRİŞİ (EKRANIN EN BAŞINDA) -->
+            <div class="top-weight-entry-card">
+                <div class="top-weight-header-row">
+                    <div class="top-weight-title-group">
+                        <span class="top-weight-icon">⚖️</span>
+                        <div>
+                            <div class="top-weight-main-title">Bugünkü Kilo Girişi</div>
+                            <div class="top-weight-date" id="topTodayDateText">Bugün: --</div>
+                        </div>
+                    </div>
+                    <span class="top-weight-status-badge" id="topWeightStatusBadge">✨ Bugün Girilmedi</span>
+                </div>
+
+                <div class="top-weight-controls-row">
+                    <button type="button" class="btn-weight-step" onclick="stepTopWeight(-0.1)" title="-0.1 kg">－</button>
+                    <div class="top-weight-input-box">
+                        <input type="number" step="0.1" id="topWeightInput" class="top-weight-input-field" placeholder="0.0">
+                        <span class="top-weight-unit-label">kg</span>
+                    </div>
+                    <button type="button" class="btn-weight-step" onclick="stepTopWeight(+0.1)" title="+0.1 kg">＋</button>
+                    <button type="button" class="btn-top-save-action" onclick="saveTopQuickWeight()">
+                        <span>💾</span>
+                        <span>Kaydet</span>
+                    </button>
+                </div>
+                
+                <div class="top-weight-sub-actions">
+                    <span id="topLastLoggedNote">Son tartım: -- kg</span>
+                    <span class="top-detailed-link" onclick="openAddModal()">Detaylı Kayıt (Not & Fotoğraf) ➜</span>
+                </div>
+            </div>
 
             <!-- Hero Progress Card -->
             <div class="white-card hero-progress-card">
@@ -1753,8 +2105,27 @@
             <!-- Quick Add Button -->
             <button class="btn-add-weight" onclick="openAddModal()">
                 <span>➕</span>
-                <span>Bugünkü Kilomu Kaydet</span>
+                <span>Detaylı Kilo / Not Ekle</span>
             </button>
+
+            <!-- 📲 KİLO APP'İ PAYLAŞ KARTI (MÜZİKCEPTE STİLİNDE) -->
+            <div class="home-share-card" onclick="shareAppGeneral()">
+                <div class="home-share-icon-wrap">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FF5722" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="18" cy="5" r="3"></circle>
+                        <circle cx="6" cy="12" r="3"></circle>
+                        <circle cx="18" cy="19" r="3"></circle>
+                        <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+                        <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+                    </svg>
+                </div>
+                <div class="home-share-info">
+                    <div class="home-share-badge">TAVSİYE ET</div>
+                    <h4>KiloApp'i Paylaş</h4>
+                    <p>Arkadaşlarınla paylaş, birlikte sağlıklı ve fit kalalım!</p>
+                </div>
+                <button class="home-share-action">Paylaş ➜</button>
+            </div>
 
             <!-- Recent Entries Heading -->
             <div class="section-heading">
@@ -1998,11 +2369,24 @@
 
             <!-- Profile Hero -->
             <div class="profile-hero">
-                <div class="avatar-circle" id="profileAvatarIcon">👤</div>
+                <div class="profile-avatar-wrapper" onclick="triggerProfileAvatarUpload()">
+                    <div class="avatar-circle" id="profileAvatarIcon">
+                        <span id="profileAvatarEmoji">👤</span>
+                        <img id="profileAvatarImg" class="avatar-img-photo" src="" style="display:none;" alt="Profil">
+                    </div>
+                    <div class="avatar-camera-badge" title="Profil Resmini Değiştir">📷</div>
+                </div>
+                <input type="file" id="inputProfileAvatar" accept="image/*" style="display:none;" onchange="handleProfileAvatarUpload(event)">
+
                 <div class="profile-name-text" id="profDisplayName">Ahmet</div>
                 <div style="font-size:12.5px; color:var(--orange-primary); font-weight:800; margin-top:2px;" id="profDisplayGoal">🔥 Kilo Verme Hedefi</div>
+
+                <div style="display:flex; gap:8px; margin-top:10px; justify-content:center;">
+                    <button type="button" class="btn-avatar-action" onclick="triggerProfileAvatarUpload()">📷 Fotoğraf Seç / Değiştir</button>
+                    <button type="button" class="btn-avatar-action remove" id="btnRemoveAvatar" onclick="removeProfileAvatar()" style="display:none;">🗑️ Kaldır</button>
+                </div>
                 
-                <div class="streak-fire-pill" id="dispStreakPill">
+                <div class="streak-fire-pill" id="dispStreakPill" style="margin-top:10px;">
                     <span>🔥</span>
                     <span id="dispStreakCount">1 Günlük Seri</span>
                 </div>
@@ -2536,6 +2920,9 @@
 
                 const u = localStorage.getItem(STORAGE_KEY_USER);
                 if (u) USER = Object.assign({}, USER, JSON.parse(u));
+                if (localStorage.getItem('kiloapp_avatar')) {
+                    USER.avatar = localStorage.getItem('kiloapp_avatar');
+                }
 
                 const l = localStorage.getItem(STORAGE_KEY_LOGS);
                 if (l) WEIGHT_LOGS = JSON.parse(l);
@@ -2585,12 +2972,14 @@
 
         function renderAll() {
             renderDashboard();
+            renderTopWeightCard();
             renderWaterTracker();
             renderFastingWidget();
             renderMeasurements();
             renderPhotos();
             renderMonthlyReport();
             renderProfile();
+            renderProfileAvatar();
             updateChart();
             checkBadges();
         }
@@ -2697,7 +3086,83 @@
             const maxIdealW = (24.9 * hMeter * hMeter).toFixed(1);
             document.getElementById('dispIdealWeightRange').innerText = `${minIdealW} kg - ${maxIdealW} kg`;
 
+            renderTopWeightCard();
             renderRecentHistory();
+        }
+
+        /* ================= 🚀 TOP DAILY WEIGHT QUICK LOG ================= */
+        function renderTopWeightCard() {
+            const today = new Date();
+            const todayStr = today.toISOString().split('T')[0];
+            const dateFormatted = today.toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', weekday: 'long' });
+
+            const dateEl = document.getElementById('topTodayDateText');
+            if (dateEl) dateEl.innerText = `Bugün: ${dateFormatted}`;
+
+            const todayLog = WEIGHT_LOGS.find(l => l.date === todayStr);
+            const latest = getLatestWeight();
+            const statusBadge = document.getElementById('topWeightStatusBadge');
+            const inputField = document.getElementById('topWeightInput');
+            const lastNote = document.getElementById('topLastLoggedNote');
+
+            if (lastNote) {
+                lastNote.innerText = `Son tartım: ${latest.toFixed(1)} kg`;
+            }
+
+            if (todayLog) {
+                if (statusBadge) {
+                    statusBadge.innerText = `✅ Bugün Girildi (${todayLog.weight.toFixed(1)} kg)`;
+                    statusBadge.classList.add('saved');
+                }
+                if (inputField && document.activeElement !== inputField) {
+                    inputField.value = todayLog.weight.toFixed(1);
+                }
+            } else {
+                if (statusBadge) {
+                    statusBadge.innerText = '✨ Bugün Girilmedi';
+                    statusBadge.classList.remove('saved');
+                }
+                if (inputField && document.activeElement !== inputField) {
+                    inputField.value = latest.toFixed(1);
+                }
+            }
+        }
+
+        function stepTopWeight(delta) {
+            haptic();
+            const input = document.getElementById('topWeightInput');
+            let val = parseFloat(input.value) || getLatestWeight();
+            val = Math.round((val + delta) * 10) / 10;
+            if (val < 20) val = 20;
+            if (val > 300) val = 300;
+            input.value = val.toFixed(1);
+        }
+
+        function saveTopQuickWeight() {
+            haptic();
+            const input = document.getElementById('topWeightInput');
+            const val = parseFloat(input.value);
+            if (isNaN(val) || val < 20 || val > 300) {
+                showToast('Lütfen geçerli bir kilo girin (20 - 300 kg)');
+                return;
+            }
+
+            const todayStr = new Date().toISOString().split('T')[0];
+            const existingIndex = WEIGHT_LOGS.findIndex(l => l.date === todayStr);
+            if (existingIndex >= 0) {
+                WEIGHT_LOGS[existingIndex].weight = val;
+            } else {
+                WEIGHT_LOGS.unshift({
+                    date: todayStr,
+                    weight: val,
+                    mood: '🔥 Enerjik',
+                    note: 'Hızlı günlük tartım kaydı'
+                });
+            }
+
+            saveStoredData();
+            renderAll();
+            showToast(`Bugünkü kilonuz (${val.toFixed(1)} kg) kaydedildi! 🎉`);
         }
 
         function renderRecentHistory() {
@@ -2933,7 +3398,11 @@
                 }
                 saveStoredData();
                 renderPhotos();
-                showToast(`${type === 'before' ? 'Başlangıç' : 'Güncel'} fotoğrafı güncellendi 📸`);
+
+                const fname = `${type}_${Date.now()}.jpg`;
+                syncImageToDesktopFolder(dataUrl, fname);
+
+                showToast(`${type === 'before' ? 'Başlangıç' : 'Güncel'} fotoğrafı güncellendi ve kaydedildi 📸`);
             };
             reader.readAsDataURL(file);
         }
@@ -2941,6 +3410,109 @@
         function renderPhotos() {
             if (PHOTOS.before) document.getElementById('imgBefore').src = PHOTOS.before;
             if (PHOTOS.after) document.getElementById('imgAfter').src = PHOTOS.after;
+        }
+
+        /* ================= 🖼️ IMAGE SYNC TO DESKTOP & NATIVE STORAGE ================= */
+        function syncImageToDesktopFolder(base64Data, filename) {
+            if (!base64Data) return;
+
+            // 1. Android Native Storage (Pictures/KiloApp)
+            if (window.AndroidBridge && window.AndroidBridge.savePhoto) {
+                try {
+                    window.AndroidBridge.savePhoto(base64Data, filename);
+                } catch(e) {}
+            }
+
+            // 2. Desktop Sync Server (http://127.0.0.1:8199/upload)
+            try {
+                fetch('http://127.0.0.1:8199/upload', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ filename: filename, image: base64Data })
+                }).then(res => res.json()).then(res => {
+                    console.log('Masaüstü resimler klasörüne aktarıldı:', res);
+                }).catch(err => {
+                    // Sync server idle or browser test
+                });
+            } catch(e) {}
+        }
+
+        /* ================= 👤 PROFILE AVATAR PHOTO UPLOAD ================= */
+        function triggerProfileAvatarUpload() {
+            haptic();
+            const input = document.getElementById('inputProfileAvatar');
+            if (input) input.click();
+        }
+
+        function handleProfileAvatarUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const rawDataUrl = e.target.result;
+                const img = new Image();
+                img.onload = function() {
+                    const canvas = document.createElement('canvas');
+                    const maxDim = 400;
+                    let w = img.width;
+                    let h = img.height;
+                    if (w > h) {
+                        if (w > maxDim) { h = Math.round(h * maxDim / w); w = maxDim; }
+                    } else {
+                        if (h > maxDim) { w = Math.round(w * maxDim / h); h = maxDim; }
+                    }
+                    canvas.width = w;
+                    canvas.height = h;
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, w, h);
+                    const optimizedBase64 = canvas.toDataURL('image/jpeg', 0.85);
+
+                    USER.avatar = optimizedBase64;
+                    localStorage.setItem('kiloapp_avatar', optimizedBase64);
+                    saveStoredData();
+                    renderProfileAvatar();
+
+                    const fname = `profil_${Date.now()}.jpg`;
+                    syncImageToDesktopFolder(optimizedBase64, fname);
+                    showToast('Profil fotoğrafınız güncellendi ve kaydedildi! 📸✨');
+                };
+                img.src = rawDataUrl;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function removeProfileAvatar() {
+            haptic();
+            USER.avatar = null;
+            localStorage.removeItem('kiloapp_avatar');
+            saveStoredData();
+            renderProfileAvatar();
+            showToast('Profil fotoğrafı kaldırıldı.');
+        }
+
+        function renderProfileAvatar() {
+            const avatar = USER.avatar || localStorage.getItem('kiloapp_avatar');
+            const profImg = document.getElementById('profileAvatarImg');
+            const profEmoji = document.getElementById('profileAvatarEmoji');
+            const headerImg = document.getElementById('headerAvatarImg');
+            const headerEmoji = document.getElementById('headerAvatarEmoji');
+            const btnRemove = document.getElementById('btnRemoveAvatar');
+
+            if (avatar) {
+                if (profImg) { profImg.src = avatar; profImg.style.display = 'block'; }
+                if (profEmoji) { profEmoji.style.display = 'none'; }
+                if (headerImg) { headerImg.src = avatar; headerImg.style.display = 'block'; }
+                if (headerEmoji) { headerEmoji.style.display = 'none'; }
+                if (btnRemove) { btnRemove.style.display = 'inline-block'; }
+            } else {
+                const fallback = USER.gender === 'female' ? '👩' : '👨';
+                if (profImg) { profImg.style.display = 'none'; }
+                if (profEmoji) { profEmoji.innerText = fallback; profEmoji.style.display = 'block'; }
+                if (headerImg) { headerImg.style.display = 'none'; }
+                if (headerEmoji) { headerEmoji.innerText = fallback; headerEmoji.style.display = 'block'; }
+                if (btnRemove) { btnRemove.style.display = 'none'; }
+            }
         }
 
         function shareStoryCard() {
@@ -3327,7 +3899,7 @@
         /* ================= 👤 PROFILE MANAGEMENT ================= */
         function renderProfile() {
             document.getElementById('profDisplayName').innerText = USER.name;
-            document.getElementById('profileAvatarIcon').innerText = USER.gender === 'female' ? '👩' : '👨';
+            renderProfileAvatar();
             document.getElementById('profDisplayGoal').innerText = USER.goalType === 'gain' ? '💪 Kilo Alma Hedefi' : (USER.goalType === 'maintain' ? '⚖️ Kilo Koruma' : '🔥 Kilo Verme Hedefi');
 
             document.getElementById('inputProfName').value = USER.name;
@@ -3562,16 +4134,25 @@
         /* ================= GENERAL SHARE & UTILS ================= */
         function shareAppGeneral() {
             haptic();
+            if (window.AndroidBridge && window.AndroidBridge.shareApp) {
+                window.AndroidBridge.shareApp();
+                return;
+            }
             const latest = getLatestWeight();
             const diff = latest - USER.startWeight;
-            const text = `⚖️ Kilo App - Akıllı Kilo, Su ve Aralıklı Oruç Takibi:\n` +
-                `Formumu Kilo App ile takip ediyorum! Güncel Kilo: ${latest.toFixed(1)} kg (${diff <= 0 ? '' : '+'}${diff.toFixed(1)} kg)\n` +
-                `Sen de hedeflerine ulaşmak için Kilo App'i hemen keşfet! 💪🔥`;
+            const text = `🔥 KiloApp - Sağlıklı Kilo Takibi & Fit Yaşam!\n\n` +
+                `Hedefime doğru ilerliyorum! Güncel Kilo: ${latest.toFixed(1)} kg (${diff <= 0 ? '' : '+'}${diff.toFixed(1)} kg)\n` +
+                `Günlük kilo takibi, dinamik VKİ hesaplama, su sayacı, aralıklı oruç ve önce/sonra fotoğraf stüdyosu ile hedefine kolayca ulaş:\n` +
+                `📲 Google Play: https://play.google.com/store/apps/details?id=com.kiloapp.kilotakibi`;
 
             if (window.AndroidBridge && window.AndroidBridge.shareProgress) {
                 window.AndroidBridge.shareProgress(text);
             } else if (navigator.share) {
-                navigator.share({ title: 'Kilo App', text }).catch(() => {});
+                navigator.share({
+                    title: 'KiloApp - Kilo Takibi',
+                    text: text,
+                    url: 'https://play.google.com/store/apps/details?id=com.kiloapp.kilotakibi'
+                }).catch(() => {});
             } else {
                 navigator.clipboard.writeText(text);
                 showToast('Paylaşım metni kopyalandı! 📋');

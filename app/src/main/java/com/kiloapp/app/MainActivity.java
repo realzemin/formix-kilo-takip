@@ -210,6 +210,43 @@ public class MainActivity extends AppCompatActivity {
             }
 
             @JavascriptInterface
+            public void shareApp() {
+                try {
+                    Intent sendIntent = new Intent();
+                    sendIntent.setAction(Intent.ACTION_SEND);
+                    String shareText = "🔥 KiloApp - Sağlıklı Kilo Takibi & Fit Yaşam!\n\n" +
+                        "Günlük kilo takibi, dinamik VKİ hesaplama, su sayacı, aralıklı oruç ve önce/sonra fotoğraf stüdyosu ile hedefine kolayca ulaş:\n" +
+                        "📲 Google Play: https://play.google.com/store/apps/details?id=com.kiloapp.kilotakibi";
+                    sendIntent.putExtra(Intent.EXTRA_TEXT, shareText);
+                    sendIntent.setType("text/plain");
+                    Intent shareIntent = Intent.createChooser(sendIntent, "KiloApp'i Paylaş");
+                    shareIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                    startActivity(shareIntent);
+                } catch (Exception ignored) {}
+            }
+
+            @JavascriptInterface
+            public void savePhoto(String base64Data, String filename) {
+                try {
+                    if (base64Data == null || base64Data.isEmpty()) return;
+                    String cleanBase64 = base64Data.contains(",") ? base64Data.split(",")[1] : base64Data;
+                    byte[] decoded = android.util.Base64.decode(cleanBase64, android.util.Base64.DEFAULT);
+
+                    java.io.File dir = new java.io.File(android.os.Environment.getExternalStoragePublicDirectory(android.os.Environment.DIRECTORY_PICTURES), "KiloApp");
+                    if (!dir.exists()) dir.mkdirs();
+
+                    String safeName = (filename != null && !filename.isEmpty()) ? filename : ("kiloapp_" + System.currentTimeMillis() + ".jpg");
+                    java.io.File file = new java.io.File(dir, safeName);
+                    java.io.FileOutputStream fos = new java.io.FileOutputStream(file);
+                    fos.write(decoded);
+                    fos.flush();
+                    fos.close();
+
+                    android.media.MediaScannerConnection.scanFile(MainActivity.this, new String[]{file.getAbsolutePath()}, null, null);
+                } catch (Exception ignored) {}
+            }
+
+            @JavascriptInterface
             public void shareProgress(String text) {
                 try {
                     Intent sendIntent = new Intent();
