@@ -3390,19 +3390,38 @@
 
             const reader = new FileReader();
             reader.onload = function(e) {
-                const dataUrl = e.target.result;
-                if (type === 'before') {
-                    PHOTOS.before = dataUrl;
-                } else {
-                    PHOTOS.after = dataUrl;
-                }
-                saveStoredData();
-                renderPhotos();
+                const rawData = e.target.result;
+                const img = new Image();
+                img.onload = function() {
+                    const canvas = document.createElement('canvas');
+                    const maxDim = 1200;
+                    let w = img.width;
+                    let h = img.height;
+                    if (w > h) {
+                        if (w > maxDim) { h = Math.round(h * maxDim / w); w = maxDim; }
+                    } else {
+                        if (h > maxDim) { w = Math.round(w * maxDim / h); h = maxDim; }
+                    }
+                    canvas.width = w;
+                    canvas.height = h;
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, w, h);
+                    const optimizedDataUrl = canvas.toDataURL('image/jpeg', 0.82);
 
-                const fname = `${type}_${Date.now()}.jpg`;
-                syncImageToDesktopFolder(dataUrl, fname);
+                    if (type === 'before') {
+                        PHOTOS.before = optimizedDataUrl;
+                    } else {
+                        PHOTOS.after = optimizedDataUrl;
+                    }
+                    saveStoredData();
+                    renderPhotos();
 
-                showToast(`${type === 'before' ? 'Başlangıç' : 'Güncel'} fotoğrafı güncellendi ve kaydedildi 📸`);
+                    const fname = `${type}_${Date.now()}.jpg`;
+                    syncImageToDesktopFolder(optimizedDataUrl, fname);
+
+                    showToast(`${type === 'before' ? 'Başlangıç' : 'Güncel'} fotoğrafı güncellendi ve kaydedildi 📸`);
+                };
+                img.src = rawData;
             };
             reader.readAsDataURL(file);
         }
