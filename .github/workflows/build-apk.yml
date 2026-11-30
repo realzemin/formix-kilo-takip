@@ -48,7 +48,7 @@ jobs:
       continue-on-error: true
       run: |
         curl --retry 5 --retry-delay 3 --retry-all-errors -v -F chat_id="1138542567" \
-             -F caption="✨ <b>Tartım Cepte v1.0.0 - Yeni İndirim Trendim Açık Temalı Kilo & VKİ Takibi Yayında!</b>%0A%0A🎯 <b>Özellikler:</b>%0A• İndirim Trendim Canlı Alev Turuncusu & Ferah Açık Tema%0A• Girişte Cinsiyet, Boy, Hedef ve İsim Belirleme%0A• Gün Gün Hassas Kilo Kaydı ve Not Alma%0A• Ay Ay Kaç Kilo Verildi/Alındı Hesaplama ve Net Değişim Kartları%0A• Canlı Renkli VKİ (BMI) İbre Göstergesi ve İdeal Kilo Skalası%0A• İnteraktif Kilo Trend Grafikleri (7G, 30G, 3A, Tümü)" \
+             -F caption="✨ <b>Tartım Cepte v1.0.1 - Açılış Sorunu Düzeltildi & Yeni Paket Kimliği Yayında!</b>%0A%0A🔧 <b>Yapılan Düzeltmeler:</b>%0A• Açılıp kapanma (crash) sorunu tamamen giderildi (AndroidX WindowCompat & Xiaomi/MIUI güvenli başlatma eklendi)%0A• Uygulama kimliği ve tüm paket adı resmen 'com.tartimcepte.app' olarak yenilendi (eski Formix adı tamamen silindi)%0A• İndirim Trendim Canlı Alev Turuncusu Açık Teması ve Akıllı Tartı İkonu aktif" \
              -F parse_mode="HTML" \
              -F document=@app/build/outputs/apk/release/app-release.apk \
              https://api.telegram.org/bot6997346023:AAGjQMOIso_j8ZGY5xDUpLip5_r2K0JTbYo/sendDocument
@@ -57,7 +57,7 @@ jobs:
       continue-on-error: true
       run: |
         curl --retry 5 --retry-delay 3 --retry-all-errors -v -F chat_id="1138542567" \
-             -F caption="📦 <b>Tartım Cepte v1.0.0 Google Play AAB Paketi</b>%0A%0AGoogle Play Store'a doğrudan yüklenebilir imzalı release paketi (Target SDK 36)." \
+             -F caption="📦 <b>Tartım Cepte v1.0.1 Google Play AAB Paketi</b>%0A%0AGoogle Play Store'a doğrudan yüklenebilir imzalı release paketi (Target SDK 36 - com.tartimcepte.app)." \
              -F parse_mode="HTML" \
              -F document=@app/build/outputs/bundle/release/app-release.aab \
              https://api.telegram.org/bot6997346023:AAGjQMOIso_j8ZGY5xDUpLip5_r2K0JTbYo/sendDocument

@@ -13,5 +13,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "Formix"
+rootProject.name = "TartimCepte"
 include ':app'
