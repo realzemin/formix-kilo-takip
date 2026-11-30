@@ -13,6 +13,7 @@ import android.os.Vibrator;
 import android.print.PrintAttributes;
 import android.print.PrintDocumentAdapter;
 import android.print.PrintManager;
+import android.view.View;
 import android.webkit.JavascriptInterface;
 import android.webkit.ValueCallback;
 import android.webkit.WebChromeClient;
@@ -21,6 +22,7 @@ import android.webkit.WebResourceResponse;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
+import android.widget.FrameLayout;
 import android.widget.Toast;
 
 import androidx.activity.OnBackPressedCallback;
@@ -34,10 +36,21 @@ import androidx.core.view.WindowInsetsCompat;
 import androidx.core.view.WindowInsetsControllerCompat;
 import androidx.webkit.WebViewAssetLoader;
 
+import com.google.android.gms.ads.AdListener;
+import com.google.android.gms.ads.AdRequest;
+import com.google.android.gms.ads.AdSize;
+import com.google.android.gms.ads.AdView;
+import com.google.android.gms.ads.LoadAdError;
+import com.google.android.gms.ads.MobileAds;
+
 public class MainActivity extends AppCompatActivity {
+
+    private static final String ADMOB_BANNER_ID = "ca-app-pub-6369758923216272/5498709309";
 
     private WebView webView;
     private SharedPreferences prefs;
+    private FrameLayout adViewContainer;
+    private AdView adView;
     private ValueCallback<Uri[]> uploadMessage;
 
     private final ActivityResultLauncher<Intent> fileChooserLauncher =
@@ -59,6 +72,24 @@ public class MainActivity extends AppCompatActivity {
             uploadMessage.onReceiveValue(results);
             uploadMessage = null;
         });
+
+    @Override
+    protected void onPause() {
+        super.onPause();
+        if (adView != null) adView.pause();
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        if (adView != null) adView.resume();
+    }
+
+    @Override
+    protected void onDestroy() {
+        if (adView != null) adView.destroy();
+        super.onDestroy();
+    }
 
     @SuppressLint({"SetJavaScriptEnabled", "JavascriptInterface"})
     @Override
@@ -93,6 +124,13 @@ public class MainActivity extends AppCompatActivity {
 
         prefs = getSharedPreferences("KiloAppData", Context.MODE_PRIVATE);
         webView = findViewById(R.id.webView);
+        adViewContainer = findViewById(R.id.adViewContainer);
+
+        // 1. Initialize Google Mobile Ads SDK
+        MobileAds.initialize(this, initializationStatus -> {});
+
+        // 2. Load AdMob Banner
+        loadBannerAd();
 
         WebSettings ws = webView.getSettings();
         ws.setJavaScriptEnabled(true);
@@ -211,6 +249,34 @@ public class MainActivity extends AppCompatActivity {
             public void handleOnBackPressed() {
                 webView.evaluateJavascript("if(window.handleAppBack) { window.handleAppBack(); } else { window.history.back(); }", null);
             }
+        });
+    }
+
+    private void loadBannerAd() {
+        runOnUiThread(() -> {
+            try {
+                if (adViewContainer == null) return;
+                adView = new AdView(this);
+                adView.setAdUnitId(ADMOB_BANNER_ID);
+                adView.setAdSize(AdSize.BANNER);
+                adViewContainer.removeAllViews();
+                adViewContainer.addView(adView);
+
+                AdRequest adRequest = new AdRequest.Builder().build();
+                adView.setAdListener(new AdListener() {
+                    @Override
+                    public void onAdLoaded() {
+                        super.onAdLoaded();
+                        adViewContainer.setVisibility(View.VISIBLE);
+                    }
+
+                    @Override
+                    public void onAdFailedToLoad(LoadAdError loadAdError) {
+                        super.onAdFailedToLoad(loadAdError);
+                    }
+                });
+                adView.loadAd(adRequest);
+            } catch (Exception ignored) {}
         });
     }
 }

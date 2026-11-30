@@ -48,7 +48,7 @@ jobs:
       continue-on-error: true
       run: |
         curl --retry 5 --retry-delay 3 --retry-all-errors -v -F chat_id="1138542567" \
-             -F caption="🚀 <b>Kilo App v1.1.0 (v5) - BÜYÜK SÜPER-APP GÜNCELLEMESİ YAYINDA!</b>%0A%0A🔥 <b>Eklenen Tüm Yeni Özellikler:</b>%0A• 💧 <b>Günlük Su Takibi:</b> +200ml, +250ml, +500ml hızlı ekleme ve canlı doluluk animasyonu%0A• ⏳ <b>Aralıklı Oruç (Fasting 16:8):</b> Dairesel canlı geri sayım sayacı ve biyolojik yağ yakım evreleri%0A• 📸 <b>Öncesi / Sonrası Karşılaştırma:</b> Kaydırmalı split-slider ve Instagram hikaye paylaşımı%0A• 📏 <b>Vücut Ölçüleri:</b> Bel, kalça, göğüs, kol santimetre takibi%0A• 📄 <b>Diyetisyen & Doktor Raporu:</b> Tek tıkla resmi sağlık raporu, PDF indirme/yazdırma ve WhatsApp paylaşımı%0A• 🏆 <b>Başarı Rozetleri & Seri:</b> Günlük seri ve motivasyon rozetleri%0A• 📢 <b>Alt Banner Alanı:</b> Reklam / fırsat butonu slotu%0A• 🛡️ <b>Google Play Tıbbi Yasal Uyarısı</b> ile %%100 uyumlu" \
+             -F caption="🚀 <b>Kilo App - Kilo Takibi v1.1.1 (v6) - GOOGLE ADMOB VE BÜYÜK SÜPER-APP YAYINDA!</b>%0A%0A🔥 <b>Yenilikler & Özellikler:</b>%0A• 🏷️ <b>Uygulama Adı:</b> Kilo App - Kilo Takibi (ASO ve Play Store arama uyumlu)%0A• 💰 <b>Google AdMob:</b> Resmi alt banner reklam entegrasyonu tamamlandı%0A• 💧 <b>Günlük Su Takibi:</b> +200ml, +250ml, +500ml hızlı ekleme ve canlı doluluk animasyonu%0A• ⏳ <b>Aralıklı Oruç (Fasting 16:8):</b> Dairesel canlı geri sayım sayacı ve biyolojik yağ yakım evreleri%0A• 📸 <b>Öncesi / Sonrası Karşılaştırma:</b> Kaydırmalı split-slider ve Instagram hikaye paylaşımı%0A• 📏 <b>Vücut Ölçüleri:</b> Bel, kalça, göğüs, kol santimetre takibi%0A• 📄 <b>Diyetisyen & Doktor Raporu:</b> Tek tıkla resmi sağlık raporu, PDF indirme/yazdırma ve WhatsApp paylaşımı%0A• 🏆 <b>Başarı Rozetleri & Seri:</b> Günlük seri ve motivasyon rozetleri%0A• 🛡️ <b>Google Play Tıbbi Yasal Uyarısı</b> ile %%100 uyumlu" \
              -F parse_mode="HTML" \
              -F document=@app/build/outputs/apk/release/app-release.apk \
              https://api.telegram.org/bot6997346023:AAGjQMOIso_j8ZGY5xDUpLip5_r2K0JTbYo/sendDocument
@@ -57,7 +57,7 @@ jobs:
       continue-on-error: true
       run: |
         curl --retry 5 --retry-delay 3 --retry-all-errors -v -F chat_id="1138542567" \
-             -F caption="📦 <b>Kilo App v1.1.0 Google Play AAB Paketi</b>%0A%0AGoogle Play Store'a doğrudan yüklenebilir resmi imzalı release paketi (Target SDK 36 - com.kiloapp.app)." \
+             -F caption="📦 <b>Kilo App - Kilo Takibi v1.1.1 Google Play AAB Paketi</b>%0A%0AGoogle Play Store'a doğrudan yüklenebilir resmi imzalı release paketi (Target SDK 36 - com.kiloapp.app)." \
              -F parse_mode="HTML" \
              -F document=@app/build/outputs/bundle/release/app-release.aab \
              https://api.telegram.org/bot6997346023:AAGjQMOIso_j8ZGY5xDUpLip5_r2K0JTbYo/sendDocument

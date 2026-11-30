@@ -9,6 +9,17 @@
         android:id="@+id/webView"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
+        android:layout_above="@+id/adViewContainer"
         android:background="#FFFFFF" />
+
+    <!-- Google AdMob Banner Container at Bottom -->
+    <FrameLayout
+        android:id="@+id/adViewContainer"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
+        android:background="#FFFFFF"
+        android:minHeight="50dp"
+        android:visibility="gone" />
 
 </RelativeLayout>
