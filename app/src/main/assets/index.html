@@ -1,0 +1,2394 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Formix - Akıllı Kilo & VKİ Takibi</title>
+    <script src="chart.min.js"></script>
+    <style>
+        :root {
+            --bg-dark: #090E17;
+            --bg-card: rgba(17, 24, 39, 0.78);
+            --bg-card-hover: rgba(30, 41, 59, 0.85);
+            --border-glass: rgba(255, 255, 255, 0.09);
+            --border-glow: rgba(16, 185, 129, 0.35);
+            --emerald: #10B981;
+            --emerald-glow: rgba(16, 185, 129, 0.45);
+            --cyan: #06B6D4;
+            --cyan-glow: rgba(6, 182, 212, 0.45);
+            --amber: #F59E0B;
+            --rose: #F43F5E;
+            --purple: #8B5CF6;
+            --text-main: #FFFFFF;
+            --text-sub: #94A3B8;
+            --text-muted: #64748B;
+            --gradient-primary: linear-gradient(135deg, #10B981 0%, #06B6D4 100%);
+            --gradient-fire: linear-gradient(135deg, #FF6B00 0%, #EF4444 100%);
+            --gradient-card: linear-gradient(145deg, rgba(24, 33, 52, 0.82) 0%, rgba(15, 23, 42, 0.9) 100%);
+            --gradient-accent: linear-gradient(135deg, #06B6D4 0%, #3B82F6 100%);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            background-image: 
+                radial-gradient(circle at 10% 10%, rgba(16, 185, 129, 0.12) 0%, transparent 45%),
+                radial-gradient(circle at 90% 30%, rgba(6, 182, 212, 0.12) 0%, transparent 50%),
+                radial-gradient(circle at 50% 90%, rgba(139, 92, 246, 0.08) 0%, transparent 55%);
+            color: var(--text-main);
+            min-height: 100vh;
+            overflow-x: hidden;
+            padding-bottom: 90px;
+        }
+
+        /* Top Header */
+        .app-header {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background: rgba(9, 14, 23, 0.88);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border-glass);
+            padding: 14px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .brand-box {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .brand-logo {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: var(--gradient-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 19px;
+            box-shadow: 0 0 14px var(--emerald-glow);
+        }
+
+        .brand-name {
+            font-size: 19px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            background: linear-gradient(135deg, #FFF 40%, #A7F3D0 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .brand-tag {
+            font-size: 9px;
+            font-weight: 800;
+            color: var(--cyan);
+            background: rgba(6, 182, 212, 0.15);
+            padding: 2px 7px;
+            border-radius: 6px;
+            letter-spacing: 0.8px;
+            border: 1px solid rgba(6, 182, 212, 0.3);
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .header-btn {
+            background: rgba(255, 255, 255, 0.07);
+            border: 1px solid var(--border-glass);
+            color: #E2E8F0;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 15px;
+            transition: all 0.2s;
+        }
+        .header-btn:active {
+            transform: scale(0.92);
+            background: rgba(255, 255, 255, 0.12);
+        }
+
+        /* Container & Tabs */
+        .page-content {
+            padding: 16px 18px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .tab-view {
+            display: none;
+            animation: fadeIn 0.25s ease-out;
+        }
+        .tab-view.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Cards Base */
+        .glass-card {
+            background: var(--gradient-card);
+            border: 1px solid var(--border-glass);
+            border-radius: 20px;
+            padding: 18px;
+            margin-bottom: 16px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+
+        /* Hero Progress Card */
+        .hero-progress-card {
+            border: 1.5px solid rgba(16, 185, 129, 0.35);
+            box-shadow: 0 10px 30px rgba(16, 185, 129, 0.12);
+        }
+
+        .user-greeting-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 16px;
+        }
+
+        .greeting-name {
+            font-size: 18px;
+            font-weight: 800;
+            color: #FFF;
+        }
+
+        .greeting-sub {
+            font-size: 12px;
+            color: var(--text-sub);
+            margin-top: 2px;
+        }
+
+        .goal-badge {
+            font-size: 10px;
+            font-weight: 800;
+            padding: 4px 10px;
+            border-radius: 20px;
+            background: rgba(16, 185, 129, 0.18);
+            border: 1px solid rgba(16, 185, 129, 0.4);
+            color: #34D399;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .weights-trio-row {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr 1fr;
+            align-items: center;
+            background: rgba(0, 0, 0, 0.28);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 16px;
+            padding: 14px 10px;
+            margin-bottom: 16px;
+            text-align: center;
+        }
+
+        .weight-box-title {
+            font-size: 10.5px;
+            font-weight: 700;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 4px;
+        }
+
+        .weight-box-val {
+            font-size: 17px;
+            font-weight: 800;
+            color: #E2E8F0;
+        }
+
+        .weight-box-main {
+            border-left: 1px solid rgba(255, 255, 255, 0.08);
+            border-right: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 0 4px;
+        }
+
+        .weight-box-main .weight-box-val {
+            font-size: 26px;
+            font-weight: 900;
+            background: linear-gradient(135deg, #10B981, #06B6D4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Progress Bar */
+        .progress-meta-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 11.5px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .progress-bar-track {
+            height: 10px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            background: var(--gradient-primary);
+            border-radius: 20px;
+            transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 0 10px var(--emerald-glow);
+        }
+
+        .progress-bottom-chips {
+            display: flex;
+            gap: 8px;
+            margin-top: 14px;
+        }
+
+        .chip-pill {
+            flex: 1;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-glass);
+            border-radius: 12px;
+            padding: 8px 10px;
+            font-size: 11px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .chip-pill strong {
+            font-size: 12.5px;
+            color: #FFF;
+        }
+
+        /* BMI Card */
+        .bmi-card {
+            border: 1.5px solid rgba(6, 182, 212, 0.35);
+            box-shadow: 0 10px 30px rgba(6, 182, 212, 0.1);
+        }
+
+        .card-header-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+        }
+
+        .card-title {
+            font-size: 15px;
+            font-weight: 800;
+            color: #FFF;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .bmi-score-wrapper {
+            display: flex;
+            align-items: baseline;
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+
+        .bmi-big-num {
+            font-size: 42px;
+            font-weight: 900;
+            line-height: 1;
+            letter-spacing: -1px;
+        }
+
+        .bmi-status-badge {
+            font-size: 12px;
+            font-weight: 800;
+            padding: 5px 12px;
+            border-radius: 20px;
+            letter-spacing: 0.3px;
+        }
+
+        /* Gauge scale */
+        .bmi-gauge-bar {
+            height: 12px;
+            border-radius: 8px;
+            background: linear-gradient(to right, #38BDF8 0%, #34D399 28%, #FBBF24 62%, #F87171 100%);
+            position: relative;
+            margin: 18px 0 10px 0;
+            box-shadow: inset 0 1px 3px rgba(0,0,0,0.4);
+        }
+
+        .bmi-needle {
+            position: absolute;
+            top: -6px;
+            width: 14px;
+            height: 24px;
+            background: #FFF;
+            border-radius: 4px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.6);
+            transform: translateX(-50%);
+            transition: left 0.5s ease;
+            border: 2px solid #0F172A;
+        }
+
+        .bmi-scale-labels {
+            display: flex;
+            justify-content: space-between;
+            font-size: 9.5px;
+            color: var(--text-muted);
+            font-weight: 700;
+            margin-bottom: 14px;
+        }
+
+        .ideal-weight-box {
+            background: rgba(6, 182, 212, 0.08);
+            border: 1px solid rgba(6, 182, 212, 0.25);
+            border-radius: 12px;
+            padding: 10px 14px;
+            font-size: 11.5px;
+            color: #E2E8F0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Action Add Button */
+        .btn-add-weight {
+            background: var(--gradient-primary);
+            color: #062419;
+            font-weight: 900;
+            font-size: 15px;
+            width: 100%;
+            padding: 14px;
+            border-radius: 16px;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            cursor: pointer;
+            box-shadow: 0 6px 20px var(--emerald-glow);
+            margin-bottom: 20px;
+            transition: all 0.2s;
+        }
+        .btn-add-weight:active {
+            transform: scale(0.97);
+            box-shadow: 0 2px 10px var(--emerald-glow);
+        }
+
+        /* Section Title */
+        .section-heading {
+            font-size: 14px;
+            font-weight: 800;
+            color: var(--text-sub);
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            margin: 20px 0 12px 2px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        /* Daily History Item */
+        .history-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .history-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-glass);
+            border-radius: 16px;
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: all 0.15s;
+        }
+        .history-card:active {
+            background: var(--bg-card-hover);
+        }
+
+        .history-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .history-mood-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.05);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            flex-shrink: 0;
+            border: 1px solid rgba(255,255,255,0.06);
+        }
+
+        .history-date {
+            font-size: 13.5px;
+            font-weight: 700;
+            color: #FFF;
+        }
+
+        .history-note {
+            font-size: 11px;
+            color: var(--text-sub);
+            margin-top: 2px;
+            max-width: 170px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .history-right {
+            text-align: right;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .history-weight {
+            font-size: 16px;
+            font-weight: 800;
+            color: #FFF;
+        }
+
+        .history-diff {
+            font-size: 11px;
+            font-weight: 800;
+            padding: 2px 7px;
+            border-radius: 10px;
+        }
+        .diff-down {
+            color: #34D399;
+            background: rgba(16, 185, 129, 0.15);
+        }
+        .diff-up {
+            color: #F87171;
+            background: rgba(239, 68, 68, 0.15);
+        }
+        .diff-same {
+            color: #94A3B8;
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .btn-delete-entry {
+            background: none;
+            border: none;
+            color: #64748B;
+            font-size: 14px;
+            cursor: pointer;
+            padding: 4px;
+        }
+        .btn-delete-entry:hover {
+            color: #EF4444;
+        }
+
+        /* --- MONTHLY REPORT STYLES --- */
+        .month-stat-hero {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.15) 0%, rgba(6, 182, 212, 0.1) 100%);
+            border: 1.5px solid rgba(16, 185, 129, 0.35);
+            border-radius: 20px;
+            padding: 18px;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+        }
+
+        .month-stat-hero-title {
+            font-size: 12px;
+            font-weight: 800;
+            color: var(--emerald);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+
+        .month-stat-hero-val {
+            font-size: 32px;
+            font-weight: 900;
+            color: #FFF;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .month-stat-hero-sub {
+            font-size: 12px;
+            color: var(--text-sub);
+            margin-top: 4px;
+        }
+
+        .month-card-item {
+            background: var(--bg-card);
+            border: 1px solid var(--border-glass);
+            border-radius: 18px;
+            padding: 16px;
+            margin-bottom: 14px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.25);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .month-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .month-name {
+            font-size: 16px;
+            font-weight: 800;
+            color: #FFF;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .month-diff-badge {
+            font-size: 13px;
+            font-weight: 900;
+            padding: 4px 12px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .month-trio-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            background: rgba(0,0,0,0.25);
+            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 12px;
+            padding: 10px 8px;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .month-trio-grid div span {
+            display: block;
+            font-size: 9.5px;
+            font-weight: 700;
+            color: var(--text-muted);
+            text-transform: uppercase;
+        }
+
+        .month-trio-grid div strong {
+            display: block;
+            font-size: 14px;
+            font-weight: 800;
+            color: #E2E8F0;
+            margin-top: 2px;
+        }
+
+        .month-meta-footer {
+            display: flex;
+            justify-content: space-between;
+            font-size: 11px;
+            color: var(--text-sub);
+            font-weight: 600;
+            padding-top: 4px;
+        }
+
+        /* --- CHART TAB STYLES --- */
+        .chart-filter-row {
+            display: flex;
+            gap: 6px;
+            background: rgba(0,0,0,0.3);
+            padding: 4px;
+            border-radius: 12px;
+            margin-bottom: 16px;
+            border: 1px solid var(--border-glass);
+        }
+
+        .chart-filter-btn {
+            flex: 1;
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-weight: 700;
+            font-size: 11.5px;
+            padding: 8px 4px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .chart-filter-btn.active {
+            background: var(--gradient-primary);
+            color: #062419;
+            box-shadow: 0 2px 8px var(--emerald-glow);
+        }
+
+        .chart-container-box {
+            position: relative;
+            height: 260px;
+            width: 100%;
+            margin-bottom: 16px;
+        }
+
+        /* --- PROFILE TAB STYLES --- */
+        .profile-hero {
+            text-align: center;
+            padding: 24px 16px 20px;
+            background: var(--gradient-card);
+            border-radius: 20px;
+            border: 1px solid var(--border-glass);
+            margin-bottom: 18px;
+        }
+
+        .avatar-circle {
+            width: 68px;
+            height: 68px;
+            border-radius: 50%;
+            background: var(--gradient-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            margin: 0 auto 12px;
+            box-shadow: 0 0 20px var(--emerald-glow);
+        }
+
+        .profile-name-text {
+            font-size: 20px;
+            font-weight: 800;
+            color: #FFF;
+        }
+
+        .profile-goal-desc {
+            font-size: 12.5px;
+            color: var(--cyan);
+            font-weight: 700;
+            margin-top: 3px;
+        }
+
+        .profile-form-group {
+            margin-bottom: 14px;
+        }
+
+        .profile-label {
+            display: block;
+            font-size: 11.5px;
+            font-weight: 700;
+            color: var(--text-sub);
+            margin-bottom: 6px;
+        }
+
+        .profile-input {
+            width: 100%;
+            background: rgba(0, 0, 0, 0.35);
+            border: 1px solid var(--border-glass);
+            border-radius: 12px;
+            padding: 12px 14px;
+            color: #FFF;
+            font-size: 14px;
+            font-weight: 700;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+        .profile-input:focus {
+            border-color: var(--emerald);
+            box-shadow: 0 0 10px rgba(16, 185, 129, 0.2);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid var(--border-glass);
+            color: #FFF;
+            font-weight: 700;
+            font-size: 13px;
+            padding: 12px;
+            border-radius: 14px;
+            width: 100%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            margin-bottom: 10px;
+        }
+        .btn-secondary:active {
+            background: rgba(255, 255, 255, 0.14);
+        }
+
+        /* Bottom Navigation Bar */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(9, 14, 23, 0.94);
+            backdrop-filter: blur(25px);
+            border-top: 1px solid var(--border-glass);
+            display: flex;
+            justify-content: space-around;
+            padding: 8px 10px calc(8px + env(safe-area-inset-bottom, 0px));
+            z-index: 100;
+        }
+
+        .nav-item {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 6px 0;
+            color: var(--text-muted);
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .nav-icon {
+            font-size: 20px;
+            margin-bottom: 3px;
+            transition: transform 0.2s;
+        }
+
+        .nav-label {
+            font-size: 10.5px;
+            font-weight: 700;
+            letter-spacing: 0.2px;
+        }
+
+        .nav-item.active {
+            color: var(--emerald);
+        }
+        .nav-item.active .nav-icon {
+            transform: scale(1.15);
+        }
+
+        /* --- ADD WEIGHT MODAL --- */
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0, 0, 0, 0.75);
+            backdrop-filter: blur(10px);
+            z-index: 200;
+            display: none;
+            align-items: flex-end;
+            justify-content: center;
+        }
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal-bottom-sheet {
+            background: #111827;
+            border-top: 1.5px solid var(--border-glow);
+            border-radius: 28px 28px 0 0;
+            width: 100%;
+            max-width: 550px;
+            padding: 24px 20px 30px;
+            box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.8);
+            animation: slideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(100%); }
+            to { transform: translateY(0); }
+        }
+
+        .modal-drag-pill {
+            width: 40px;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 4px;
+            margin: 0 auto 16px;
+        }
+
+        .stepper-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            margin: 20px 0 16px;
+        }
+
+        .stepper-btn {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid var(--border-glass);
+            color: #FFF;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        .stepper-btn:active {
+            transform: scale(0.9);
+            background: var(--gradient-primary);
+            color: #062419;
+        }
+
+        .stepper-display {
+            font-size: 48px;
+            font-weight: 900;
+            letter-spacing: -1px;
+            color: #FFF;
+            min-width: 150px;
+            text-align: center;
+        }
+
+        .stepper-unit {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--text-sub);
+            margin-left: 2px;
+        }
+
+        .quick-step-chips {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .quick-chip-btn {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid var(--border-glass);
+            color: var(--text-sub);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 6px 14px;
+            border-radius: 12px;
+            cursor: pointer;
+        }
+        .quick-chip-btn:active {
+            background: rgba(16, 185, 129, 0.2);
+            color: var(--emerald);
+        }
+
+        .mood-selector {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding-bottom: 6px;
+            margin-bottom: 16px;
+        }
+
+        .mood-pill {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-glass);
+            border-radius: 20px;
+            padding: 8px 14px;
+            font-size: 12px;
+            font-weight: 700;
+            color: #E2E8F0;
+            white-space: nowrap;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            transition: all 0.15s;
+        }
+        .mood-pill.active {
+            background: rgba(16, 185, 129, 0.2);
+            border-color: var(--emerald);
+            color: #34D399;
+        }
+
+        /* --- ONBOARDING FULLSCREEN --- */
+        .onboarding-screen {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: #090E17;
+            z-index: 300;
+            display: none;
+            flex-direction: column;
+            padding: 24px 20px;
+            overflow-y: auto;
+        }
+        .onboarding-screen.active {
+            display: flex;
+        }
+
+        .ob-step {
+            display: none;
+            flex-direction: column;
+            flex: 1;
+            justify-content: center;
+            animation: fadeIn 0.3s ease;
+        }
+        .ob-step.active {
+            display: flex;
+        }
+
+        .ob-header-badge {
+            font-size: 11px;
+            font-weight: 800;
+            color: var(--emerald);
+            background: rgba(16, 185, 129, 0.15);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            padding: 4px 12px;
+            border-radius: 20px;
+            align-self: flex-start;
+            margin-bottom: 12px;
+            letter-spacing: 0.8px;
+        }
+
+        .ob-title {
+            font-size: 26px;
+            font-weight: 900;
+            color: #FFF;
+            line-height: 1.25;
+            margin-bottom: 8px;
+        }
+
+        .ob-subtitle {
+            font-size: 13.5px;
+            color: var(--text-sub);
+            margin-bottom: 24px;
+            line-height: 1.5;
+        }
+
+        .gender-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            margin-bottom: 24px;
+        }
+
+        .gender-card {
+            background: var(--bg-card);
+            border: 2px solid var(--border-glass);
+            border-radius: 20px;
+            padding: 24px 16px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .gender-card.active {
+            border-color: var(--cyan);
+            background: rgba(6, 182, 212, 0.15);
+            box-shadow: 0 0 20px var(--cyan-glow);
+        }
+        .gender-card.active.female {
+            border-color: var(--rose);
+            background: rgba(244, 63, 94, 0.15);
+            box-shadow: 0 0 20px rgba(244, 63, 94, 0.4);
+        }
+
+        .gender-icon {
+            font-size: 40px;
+            margin-bottom: 8px;
+        }
+
+        .gender-name {
+            font-size: 16px;
+            font-weight: 800;
+            color: #FFF;
+        }
+
+        .goal-option-card {
+            background: var(--bg-card);
+            border: 1.5px solid var(--border-glass);
+            border-radius: 18px;
+            padding: 16px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .goal-option-card.active {
+            border-color: var(--emerald);
+            background: rgba(16, 185, 129, 0.15);
+            box-shadow: 0 0 16px var(--emerald-glow);
+        }
+
+        .goal-icon-box {
+            width: 44px;
+            height: 44px;
+            border-radius: 14px;
+            background: rgba(255, 255, 255, 0.08);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            flex-shrink: 0;
+        }
+
+        .ob-dots-row {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin: 20px 0 16px;
+        }
+
+        .ob-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            transition: all 0.3s;
+        }
+        .ob-dot.active {
+            width: 24px;
+            border-radius: 8px;
+            background: var(--emerald);
+            box-shadow: 0 0 8px var(--emerald);
+        }
+
+        /* Toast notification */
+        .toast-box {
+            position: fixed;
+            bottom: 95px;
+            left: 50%;
+            transform: translateX(-50%) translateY(50px);
+            background: #1E293B;
+            border: 1px solid var(--border-glow);
+            color: #FFF;
+            padding: 10px 18px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 700;
+            z-index: 500;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.5);
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .toast-box.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="app-header">
+        <div class="brand-box">
+            <div class="brand-logo">⚖️</div>
+            <div>
+                <span class="brand-name">Formix</span>
+            </div>
+            <span class="brand-tag">PRO</span>
+        </div>
+        <div class="header-actions">
+            <button class="header-btn" onclick="openAddModal()" title="Kilo Ekle">➕</button>
+            <button class="header-btn" onclick="switchNavTab('profile')" title="Profil">👤</button>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="page-content">
+
+        <!-- ================= TAB 1: DASHBOARD (ÖZET) ================= -->
+        <section id="tab-dashboard" class="tab-view active">
+
+            <!-- Hero Progress Card -->
+            <div class="glass-card hero-progress-card">
+                <div class="user-greeting-row">
+                    <div>
+                        <div class="greeting-name" id="greetName">Merhaba, Ahmet 👋</div>
+                        <div class="greeting-sub" id="greetSubtitle">Her gün yeni bir adım, formunu yakala!</div>
+                    </div>
+                    <div class="goal-badge" id="heroGoalBadge">🔥 Kilo Ver</div>
+                </div>
+
+                <div class="weights-trio-row">
+                    <div>
+                        <div class="weight-box-title">Başlangıç</div>
+                        <div class="weight-box-val" id="dispStartWeight">82.0 kg</div>
+                    </div>
+                    <div class="weight-box-main">
+                        <div class="weight-box-title">Şu Anki Kilo</div>
+                        <div class="weight-box-val" id="dispCurrentWeight">78.4 kg</div>
+                    </div>
+                    <div>
+                        <div class="weight-box-title">Hedef</div>
+                        <div class="weight-box-val" id="dispGoalWeight">74.0 kg</div>
+                    </div>
+                </div>
+
+                <div class="progress-meta-row">
+                    <span style="color:var(--text-sub);">Hedefe İlerleme</span>
+                    <span style="color:var(--emerald);" id="progressPctText">%45 Tamamlandı</span>
+                </div>
+                <div class="progress-bar-track">
+                    <div class="progress-bar-fill" id="progressBarFill" style="width: 45%;"></div>
+                </div>
+
+                <div class="progress-bottom-chips">
+                    <div class="chip-pill">
+                        <span>🎯</span>
+                        <div>
+                            <div style="font-size:10px; color:var(--text-muted);">Kalan Kilo</div>
+                            <strong id="dispRemaining">4.4 kg kaldı</strong>
+                        </div>
+                    </div>
+                    <div class="chip-pill">
+                        <span>📉</span>
+                        <div>
+                            <div style="font-size:10px; color:var(--text-muted);">Toplam Değişim</div>
+                            <strong id="dispTotalChange" style="color:#34D399;">-3.6 kg verildi</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- BMI Dynamic Card -->
+            <div class="glass-card bmi-card">
+                <div class="card-header-row">
+                    <div class="card-title">
+                        <span>⚡</span>
+                        <span>Vücut Kitle İndeksi (VKİ)</span>
+                    </div>
+                    <span style="font-size:11px; color:var(--cyan); font-weight:700;">Dinamik Hesap</span>
+                </div>
+
+                <div class="bmi-score-wrapper">
+                    <div class="bmi-big-num" id="dispBmiNum" style="color:#34D399;">24.2</div>
+                    <div class="bmi-status-badge" id="dispBmiBadge" style="background:rgba(52,211,153,0.18); color:#34D399; border:1px solid rgba(52,211,153,0.4);">
+                        İdeal / Normal Kilo
+                    </div>
+                </div>
+
+                <!-- Gauge scale -->
+                <div class="bmi-gauge-bar">
+                    <div class="bmi-needle" id="bmiNeedle" style="left: 45%;"></div>
+                </div>
+                <div class="bmi-scale-labels">
+                    <span>Zayıf (&lt;18.5)</span>
+                    <span>Normal (18.5-24.9)</span>
+                    <span>Fazla (25-29.9)</span>
+                    <span>Obez (30+)</span>
+                </div>
+
+                <div class="ideal-weight-box">
+                    <span style="font-size:18px;">💡</span>
+                    <div>
+                        <span style="color:var(--text-sub); display:block; font-size:10.5px;">BOYUNA GÖRE İDEAL KİLO ARALIĞIN</span>
+                        <strong id="dispIdealWeightRange" style="color:#FFF;">62.0 kg - 78.5 kg</strong>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Add Button -->
+            <button class="btn-add-weight" onclick="openAddModal()">
+                <span>➕</span>
+                <span>Bugünkü Kilomu Kaydet</span>
+            </button>
+
+            <!-- Recent Entries Heading -->
+            <div class="section-heading">
+                <span>Son Kilo Kayıtları</span>
+                <span style="font-size:11.5px; color:var(--cyan); cursor:pointer;" onclick="switchNavTab('monthly')">Aylık Rapor ➜</span>
+            </div>
+
+            <div class="history-list" id="recentHistoryList">
+                <!-- Dynamically injected -->
+            </div>
+
+        </section>
+
+        <!-- ================= TAB 2: MONTHLY REPORT (AY AY DEĞİŞİM) ================= -->
+        <section id="tab-monthly" class="tab-view">
+
+            <div class="month-stat-hero">
+                <div class="month-stat-hero-title">🗓️ AY AY KİLO ANALİZİ</div>
+                <div class="month-stat-hero-val" id="monthHeroNetChange">
+                    <span>-3.6 kg</span>
+                    <span style="font-size:16px; background:rgba(16,185,129,0.25); color:#34D399; padding:4px 10px; border-radius:12px;">Toplam Verildi</span>
+                </div>
+                <div class="month-stat-hero-sub" id="monthHeroSub">Tüm aylar boyunca düzenli tartılarak hedefine yaklaşıyorsun.</div>
+            </div>
+
+            <div class="section-heading">
+                <span>Aylık Detay Raporları</span>
+                <span id="totalMonthsCount" style="color:var(--text-muted); font-size:11px;">0 Ay</span>
+            </div>
+
+            <div id="monthlyCardsContainer">
+                <!-- Injected monthly cards -->
+            </div>
+
+        </section>
+
+        <!-- ================= TAB 3: CHART & ANALYSIS (GRAFİK) ================= -->
+        <section id="tab-chart" class="tab-view">
+
+            <div class="glass-card" style="padding:16px 14px;">
+                <div class="card-header-row">
+                    <div class="card-title">
+                        <span>📈</span>
+                        <span>Kilo Değişim Grafiği</span>
+                    </div>
+                    <span id="chartRangeLabel" style="font-size:11px; color:var(--emerald); font-weight:700;">Son 30 Gün</span>
+                </div>
+
+                <div class="chart-filter-row">
+                    <button class="chart-filter-btn" data-range="7d" onclick="filterChart('7d', this)">7 Gün</button>
+                    <button class="chart-filter-btn active" data-range="30d" onclick="filterChart('30d', this)">30 Gün</button>
+                    <button class="chart-filter-btn" data-range="90d" onclick="filterChart('90d', this)">3 Ay</button>
+                    <button class="chart-filter-btn" data-range="all" onclick="filterChart('all', this)">Tümü</button>
+                </div>
+
+                <div class="chart-container-box">
+                    <canvas id="weightChart"></canvas>
+                </div>
+
+                <div style="display:flex; justify-content:space-between; align-items:center; border-top:1px solid var(--border-glass); padding-top:12px; font-size:11.5px;">
+                    <span style="color:var(--text-sub);">Hedef Kilo Çizgisi:</span>
+                    <span style="color:#06B6D4; font-weight:800;" id="chartGoalRefText">74.0 kg</span>
+                </div>
+            </div>
+
+            <!-- Stats Box -->
+            <div class="glass-card">
+                <div class="card-title" style="margin-bottom:14px;">
+                    <span>📊</span>
+                    <span>İstatistikler & Özet</span>
+                </div>
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+                    <div class="chip-pill" style="display:block; text-align:center;">
+                        <span style="font-size:10px; color:var(--text-muted); text-transform:uppercase;">En Düşük Kilo</span>
+                        <strong id="statLowestWeight" style="font-size:16px; color:#34D399; margin-top:2px;">-- kg</strong>
+                    </div>
+                    <div class="chip-pill" style="display:block; text-align:center;">
+                        <span style="font-size:10px; color:var(--text-muted); text-transform:uppercase;">En Yüksek Kilo</span>
+                        <strong id="statHighestWeight" style="font-size:16px; color:#F87171; margin-top:2px;">-- kg</strong>
+                    </div>
+                    <div class="chip-pill" style="display:block; text-align:center;">
+                        <span style="font-size:10px; color:var(--text-muted); text-transform:uppercase;">Ortalama Kilo</span>
+                        <strong id="statAverageWeight" style="font-size:16px; color:#38BDF8; margin-top:2px;">-- kg</strong>
+                    </div>
+                    <div class="chip-pill" style="display:block; text-align:center;">
+                        <span style="font-size:10px; color:var(--text-muted); text-transform:uppercase;">Kayıt Sayısı</span>
+                        <strong id="statTotalLogs" style="font-size:16px; color:#FCD34D; margin-top:2px;">0 Gün</strong>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- ================= TAB 4: PROFILE & SETTINGS (PROFİL) ================= -->
+        <section id="tab-profile" class="tab-view">
+
+            <div class="profile-hero">
+                <div class="avatar-circle" id="profileAvatarIcon">👤</div>
+                <div class="profile-name-text" id="profileDispName">Ahmet</div>
+                <div class="profile-goal-desc" id="profileDispGoal">Hedef: 74.0 kg (Kilo Verme)</div>
+            </div>
+
+            <div class="glass-card">
+                <div class="card-title" style="margin-bottom:16px;">
+                    <span>⚙️</span>
+                    <span>Bilgilerini Güncelle</span>
+                </div>
+
+                <div class="profile-form-group">
+                    <label class="profile-label">Profil Adı</label>
+                    <input type="text" class="profile-input" id="inputProfName" placeholder="Adınız">
+                </div>
+
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+                    <div class="profile-form-group">
+                        <label class="profile-label">Boy (cm)</label>
+                        <input type="number" class="profile-input" id="inputProfHeight" placeholder="178">
+                    </div>
+                    <div class="profile-form-group">
+                        <label class="profile-label">Yaş</label>
+                        <input type="number" class="profile-input" id="inputProfAge" placeholder="28">
+                    </div>
+                </div>
+
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+                    <div class="profile-form-group">
+                        <label class="profile-label">Başlangıç Kilosu (kg)</label>
+                        <input type="number" step="0.1" class="profile-input" id="inputProfStartWeight" placeholder="82.0">
+                    </div>
+                    <div class="profile-form-group">
+                        <label class="profile-label">Hedef Kilo (kg)</label>
+                        <input type="number" step="0.1" class="profile-input" id="inputProfGoalWeight" placeholder="74.0">
+                    </div>
+                </div>
+
+                <button class="btn-add-weight" onclick="saveProfileChanges()" style="margin-top:8px; margin-bottom:0;">
+                    <span>💾</span>
+                    <span>Değişiklikleri Kaydet</span>
+                </button>
+            </div>
+
+            <!-- Data & Tools -->
+            <div class="glass-card">
+                <div class="card-title" style="margin-bottom:14px;">
+                    <span>🛠️</span>
+                    <span>Veri & Test Araçları</span>
+                </div>
+
+                <button class="btn-secondary" onclick="loadDemoSampleData()">
+                    <span>✨</span>
+                    <span>3 Aylık Örnek Demo Verisi Yükle</span>
+                </button>
+
+                <button class="btn-secondary" onclick="shareProgressText()">
+                    <span>📤</span>
+                    <span>Gelişimimi Paylaş</span>
+                </button>
+
+                <button class="btn-secondary" onclick="resetAllData()" style="color:#F87171; border-color:rgba(244,63,94,0.3);">
+                    <span>🗑️</span>
+                    <span>Tüm Verileri Sıfırla & Başa Dön</span>
+                </button>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Bottom Nav -->
+    <nav class="bottom-nav">
+        <div class="nav-item active" data-tab="dashboard" onclick="switchNavTab('dashboard')">
+            <span class="nav-icon">📊</span>
+            <span class="nav-label">Özet</span>
+        </div>
+        <div class="nav-item" data-tab="monthly" onclick="switchNavTab('monthly')">
+            <span class="nav-icon">🗓️</span>
+            <span class="nav-label">Ay Ay</span>
+        </div>
+        <div class="nav-item" data-tab="chart" onclick="switchNavTab('chart')">
+            <span class="nav-icon">📈</span>
+            <span class="nav-label">Grafik</span>
+        </div>
+        <div class="nav-item" data-tab="profile" onclick="switchNavTab('profile')">
+            <span class="nav-icon">👤</span>
+            <span class="nav-label">Profil</span>
+        </div>
+    </nav>
+
+    <!-- Modal: Add Weight Entry -->
+    <div class="modal-overlay" id="addWeightModal" onclick="closeModalOnBg(event)">
+        <div class="modal-bottom-sheet">
+            <div class="modal-drag-pill"></div>
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+                <h3 style="font-size:18px; font-weight:800; color:#FFF;">Kilo Kaydet</h3>
+                <span style="font-size:20px; cursor:pointer; color:var(--text-sub);" onclick="closeAddModal()">✕</span>
+            </div>
+
+            <div class="stepper-row">
+                <button class="stepper-btn" onclick="adjustEntryWeight(-0.1)">-</button>
+                <div class="stepper-display">
+                    <span id="modalWeightVal">78.4</span>
+                    <span class="stepper-unit">kg</span>
+                </div>
+                <button class="stepper-btn" onclick="adjustEntryWeight(0.1)">+</button>
+            </div>
+
+            <div class="quick-step-chips">
+                <button class="quick-chip-btn" onclick="adjustEntryWeight(-1.0)">-1.0 kg</button>
+                <button class="quick-chip-btn" onclick="adjustEntryWeight(-0.5)">-0.5 kg</button>
+                <button class="quick-chip-btn" onclick="adjustEntryWeight(0.5)">+0.5 kg</button>
+                <button class="quick-chip-btn" onclick="adjustEntryWeight(1.0)">+1.0 kg</button>
+            </div>
+
+            <div style="margin-bottom:14px;">
+                <label class="profile-label">Tarih</label>
+                <input type="date" class="profile-input" id="modalEntryDate">
+            </div>
+
+            <div style="margin-bottom:14px;">
+                <label class="profile-label">Günün Hissi</label>
+                <div class="mood-selector" id="moodSelector">
+                    <div class="mood-pill active" data-mood="🔥 Enerjik" onclick="selectMood(this)">🔥 Enerjik</div>
+                    <div class="mood-pill" data-mood="💪 Harika" onclick="selectMood(this)">💪 Harika</div>
+                    <div class="mood-pill" data-mood="⚖️ Normal" onclick="selectMood(this)">⚖️ Normal</div>
+                    <div class="mood-pill" data-mood="😴 Yorgun" onclick="selectMood(this)">😴 Yorgun</div>
+                    <div class="mood-pill" data-mood="🍕 Kaçamak" onclick="selectMood(this)">🍕 Kaçamak</div>
+                </div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <label class="profile-label">Not (İsteğe Bağlı)</label>
+                <input type="text" class="profile-input" id="modalEntryNote" placeholder="Örn: Sabah aç karnına, spor sonrası">
+            </div>
+
+            <button class="btn-add-weight" onclick="saveWeightEntry()" style="margin-bottom:0;">
+                <span>✓</span>
+                <span>Kiloyu Onayla ve Kaydet</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Onboarding Fullscreen Wizard -->
+    <div class="onboarding-screen" id="onboardingScreen">
+        
+        <!-- Step 1: Cinsiyet -->
+        <div class="ob-step active" id="obStep1">
+            <span class="ob-header-badge">ADIM 1 / 4</span>
+            <h2 class="ob-title">Cinsiyetinizi Seçin</h2>
+            <p class="ob-subtitle">Vücut kitle indeksi ve ideal kilo hesaplamalarını sana özel uyarlamak için gereklidir.</p>
+
+            <div class="gender-grid">
+                <div class="gender-card active" id="genderMale" onclick="chooseGender('male')">
+                    <div class="gender-icon">👨</div>
+                    <div class="gender-name">Erkek</div>
+                </div>
+                <div class="gender-card female" id="genderFemale" onclick="chooseGender('female')">
+                    <div class="gender-icon">👩</div>
+                    <div class="gender-name">Kadın</div>
+                </div>
+            </div>
+
+            <div class="ob-dots-row">
+                <div class="ob-dot active"></div>
+                <div class="ob-dot"></div>
+                <div class="ob-dot"></div>
+                <div class="ob-dot"></div>
+            </div>
+
+            <button class="btn-add-weight" onclick="goObStep(2)">
+                <span>Devam Et ➜</span>
+            </button>
+        </div>
+
+        <!-- Step 2: İsim & Yaş -->
+        <div class="ob-step" id="obStep2">
+            <span class="ob-header-badge">ADIM 2 / 4</span>
+            <h2 class="ob-title">Sizi Nasıl Çağıralım?</h2>
+            <p class="ob-subtitle">Profiliniz için bir isim ve yaşınızı girin.</p>
+
+            <div class="profile-form-group" style="margin-bottom:16px;">
+                <label class="profile-label">Profil Adınız</label>
+                <input type="text" class="profile-input" id="obInputName" placeholder="Adınız (Örn: Ahmet)" style="font-size:16px; padding:14px;">
+            </div>
+
+            <div class="profile-form-group" style="margin-bottom:24px;">
+                <label class="profile-label">Yaşınız</label>
+                <input type="number" class="profile-input" id="obInputAge" placeholder="28" style="font-size:16px; padding:14px;">
+            </div>
+
+            <div class="ob-dots-row">
+                <div class="ob-dot"></div>
+                <div class="ob-dot active"></div>
+                <div class="ob-dot"></div>
+                <div class="ob-dot"></div>
+            </div>
+
+            <div style="display:flex; gap:10px;">
+                <button class="btn-secondary" onclick="goObStep(1)" style="flex:1;">Geri</button>
+                <button class="btn-add-weight" onclick="goObStep(3)" style="flex:2; margin-bottom:0;">Devam Et ➜</button>
+            </div>
+        </div>
+
+        <!-- Step 3: Boy & Güncel Kilo -->
+        <div class="ob-step" id="obStep3">
+            <span class="ob-header-badge">ADIM 3 / 4</span>
+            <h2 class="ob-title">Fiziksel Bilgileriniz</h2>
+            <p class="ob-subtitle">Boyunuz ve bugün tartıldığınız güncel kilonuz nedir?</p>
+
+            <div class="profile-form-group" style="margin-bottom:16px;">
+                <label class="profile-label">Boyunuz (cm)</label>
+                <input type="number" class="profile-input" id="obInputHeight" placeholder="Örn: 178" style="font-size:16px; padding:14px;">
+            </div>
+
+            <div class="profile-form-group" style="margin-bottom:24px;">
+                <label class="profile-label">Şu Anki Kilonuz (kg)</label>
+                <input type="number" step="0.1" class="profile-input" id="obInputCurrentWeight" placeholder="Örn: 82.5" style="font-size:16px; padding:14px;">
+            </div>
+
+            <div class="ob-dots-row">
+                <div class="ob-dot"></div>
+                <div class="ob-dot"></div>
+                <div class="ob-dot active"></div>
+                <div class="ob-dot"></div>
+            </div>
+
+            <div style="display:flex; gap:10px;">
+                <button class="btn-secondary" onclick="goObStep(2)" style="flex:1;">Geri</button>
+                <button class="btn-add-weight" onclick="goObStep(4)" style="flex:2; margin-bottom:0;">Devam Et ➜</button>
+            </div>
+        </div>
+
+        <!-- Step 4: Hedef Belirleme -->
+        <div class="ob-step" id="obStep4">
+            <span class="ob-header-badge">ADIM 4 / 4</span>
+            <h2 class="ob-title">Hedefinizi Seçin</h2>
+            <p class="ob-subtitle">Hangi hedefe ulaşmak istiyorsunuz?</p>
+
+            <div class="goal-option-card active" id="goalLose" onclick="chooseGoalType('lose')">
+                <div class="goal-icon-box">🔥</div>
+                <div>
+                    <div style="font-size:15px; font-weight:800; color:#FFF;">Kilo Vermek</div>
+                    <div style="font-size:11.5px; color:var(--text-sub);">Yağ yakımı, hafiflik ve fit görünüm</div>
+                </div>
+            </div>
+
+            <div class="goal-option-card" id="goalKeep" onclick="chooseGoalType('keep')">
+                <div class="goal-icon-box">⚖️</div>
+                <div>
+                    <div style="font-size:15px; font-weight:800; color:#FFF;">Kiloyu Korumak</div>
+                    <div style="font-size:11.5px; color:var(--text-sub);">Mevcut sağlıklı kiloda sabit kalmak</div>
+                </div>
+            </div>
+
+            <div class="goal-option-card" id="goalGain" onclick="chooseGoalType('gain')">
+                <div class="goal-icon-box">💪</div>
+                <div>
+                    <div style="font-size:15px; font-weight:800; color:#FFF;">Kilo Almak / Kas Kazanmak</div>
+                    <div style="font-size:11.5px; color:var(--text-sub);">Hacim, kuvvet ve sağlıklı kilo artışı</div>
+                </div>
+            </div>
+
+            <div class="profile-form-group" style="margin-top:16px; margin-bottom:24px;">
+                <label class="profile-label">Hedef Kilonuz (kg)</label>
+                <input type="number" step="0.1" class="profile-input" id="obInputGoalWeight" placeholder="Örn: 74.0" style="font-size:16px; padding:14px;">
+            </div>
+
+            <div class="ob-dots-row">
+                <div class="ob-dot"></div>
+                <div class="ob-dot"></div>
+                <div class="ob-dot"></div>
+                <div class="ob-dot active"></div>
+            </div>
+
+            <div style="display:flex; gap:10px;">
+                <button class="btn-secondary" onclick="goObStep(3)" style="flex:1;">Geri</button>
+                <button class="btn-add-weight" onclick="finishOnboarding()" style="flex:2; margin-bottom:0;">Formix'e Başla ✨</button>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast-box" id="toastBox">
+        <span id="toastIcon">✓</span>
+        <span id="toastMsg">İşlem başarılı</span>
+    </div>
+
+    <!-- ================= JAVASCRIPT APP LOGIC ================= -->
+    <script>
+        // State
+        let USER = {
+            gender: 'male',
+            name: 'Kullanıcı',
+            age: 28,
+            height: 178,
+            startWeight: 80.0,
+            goalWeight: 74.0,
+            goalType: 'lose' // lose, keep, gain
+        };
+
+        let WEIGHT_LOGS = []; // [{ id, date: 'YYYY-MM-DD', weight: 78.4, mood: '🔥 Enerjik', note: '' }]
+        let chartInstance = null;
+        let activeChartRange = '30d';
+
+        // Init App
+        window.addEventListener('DOMContentLoaded', () => {
+            loadStoredData();
+            if (!localStorage.getItem('formix_onboarded')) {
+                openOnboarding();
+            } else {
+                renderAll();
+            }
+        });
+
+        function loadStoredData() {
+            try {
+                const u = localStorage.getItem('formix_user');
+                if (u) USER = JSON.parse(u);
+                const l = localStorage.getItem('formix_logs');
+                if (l) WEIGHT_LOGS = JSON.parse(l);
+            } catch (e) {
+                console.error("Storage load error:", e);
+            }
+        }
+
+        function saveStoredData() {
+            try {
+                localStorage.setItem('formix_user', JSON.stringify(USER));
+                localStorage.setItem('formix_logs', JSON.stringify(WEIGHT_LOGS));
+                // Android bridge backup
+                if (window.AndroidBridge && window.AndroidBridge.saveBackup) {
+                    window.AndroidBridge.saveBackup('formix_user', JSON.stringify(USER));
+                    window.AndroidBridge.saveBackup('formix_logs', JSON.stringify(WEIGHT_LOGS));
+                }
+            } catch (e) {
+                console.error("Storage save error:", e);
+            }
+        }
+
+        function haptic() {
+            if (window.AndroidBridge && window.AndroidBridge.hapticFeedback) {
+                window.AndroidBridge.hapticFeedback();
+            }
+        }
+
+        function showToast(msg, icon = '✓') {
+            const tb = document.getElementById('toastBox');
+            document.getElementById('toastMsg').innerText = msg;
+            document.getElementById('toastIcon').innerText = icon;
+            tb.classList.add('show');
+            setTimeout(() => tb.classList.remove('show'), 2500);
+        }
+
+        // Navigation
+        function switchNavTab(tabId) {
+            haptic();
+            document.querySelectorAll('.tab-view').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+            
+            const targetTab = document.getElementById('tab-' + tabId);
+            if (targetTab) targetTab.classList.add('active');
+
+            const targetNav = document.querySelector(`.nav-item[data-tab="${tabId}"]`);
+            if (targetNav) targetNav.classList.add('active');
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            if (tabId === 'chart') {
+                setTimeout(() => renderChart(), 100);
+            }
+        }
+
+        // Calculations
+        function getLatestWeight() {
+            if (WEIGHT_LOGS.length === 0) return USER.startWeight;
+            // Sort by date descending
+            const sorted = [...WEIGHT_LOGS].sort((a,b) => b.date.localeCompare(a.date));
+            return sorted[0].weight;
+        }
+
+        function calculateBmi(weightKg, heightCm) {
+            if (!heightCm || heightCm <= 0) return { val: 0, cat: 'Bilinmiyor', color: '#94A3B8' };
+            const m = heightCm / 100;
+            const bmi = weightKg / (m * m);
+            const val = parseFloat(bmi.toFixed(1));
+
+            if (val < 18.5) {
+                return { val, cat: 'Zayıf (Kilo Almalı)', color: '#38BDF8', posPct: Math.min(24, Math.max(2, (val / 18.5) * 24)) };
+            } else if (val <= 24.9) {
+                const pct = 25 + ((val - 18.5) / (24.9 - 18.5)) * 35;
+                return { val, cat: 'Normal / İdeal Kilo', color: '#34D399', posPct: pct };
+            } else if (val <= 29.9) {
+                const pct = 60 + ((val - 25) / (29.9 - 25)) * 25;
+                return { val, cat: 'Fazla Kilolu', color: '#FBBF24', posPct: pct };
+            } else {
+                const pct = Math.min(98, 85 + ((val - 30) / 10) * 15);
+                return { val, cat: 'Obez (Dikkat)', color: '#F87171', posPct: pct };
+            }
+        }
+
+        function calculateIdealWeightRange(heightCm) {
+            const m = heightCm / 100;
+            const min = (18.5 * m * m).toFixed(1);
+            const max = (24.9 * m * m).toFixed(1);
+            return `${min} kg - ${max} kg`;
+        }
+
+        // Render Dashboard
+        function renderAll() {
+            renderDashboard();
+            renderMonthlyReport();
+            renderProfile();
+        }
+
+        function renderDashboard() {
+            const latestWeight = getLatestWeight();
+            const startWeight = USER.startWeight;
+            const goalWeight = USER.goalWeight;
+
+            // Grettings
+            document.getElementById('greetName').innerText = `Merhaba, ${USER.name || 'Kullanıcı'} 👋`;
+            
+            // Goal badge
+            const badge = document.getElementById('heroGoalBadge');
+            if (USER.goalType === 'gain') {
+                badge.innerText = '💪 Kilo Al';
+                badge.style.color = '#38BDF8';
+                badge.style.borderColor = 'rgba(56,189,248,0.4)';
+                badge.style.background = 'rgba(56,189,248,0.15)';
+            } else if (USER.goalType === 'keep') {
+                badge.innerText = '⚖️ Koru';
+                badge.style.color = '#FBBF24';
+                badge.style.borderColor = 'rgba(251,191,36,0.4)';
+                badge.style.background = 'rgba(251,191,36,0.15)';
+            } else {
+                badge.innerText = '🔥 Kilo Ver';
+                badge.style.color = '#34D399';
+                badge.style.borderColor = 'rgba(52,211,153,0.4)';
+                badge.style.background = 'rgba(52,211,153,0.15)';
+            }
+
+            // Trio
+            document.getElementById('dispStartWeight').innerText = `${startWeight.toFixed(1)} kg`;
+            document.getElementById('dispCurrentWeight').innerText = `${latestWeight.toFixed(1)} kg`;
+            document.getElementById('dispGoalWeight').innerText = `${goalWeight.toFixed(1)} kg`;
+
+            // Progress & Remaining
+            let remaining = 0;
+            let totalChange = latestWeight - startWeight;
+            let progressPct = 0;
+
+            if (USER.goalType === 'lose') {
+                const totalToLose = startWeight - goalWeight;
+                const lostSoFar = startWeight - latestWeight;
+                remaining = Math.max(0, latestWeight - goalWeight);
+                if (totalToLose > 0) {
+                    progressPct = Math.min(100, Math.max(0, Math.round((lostSoFar / totalToLose) * 100)));
+                } else progressPct = 100;
+
+                document.getElementById('dispRemaining').innerText = `${remaining.toFixed(1)} kg kaldı`;
+                document.getElementById('dispTotalChange').innerText = `${totalChange <= 0 ? '' : '+'}${totalChange.toFixed(1)} kg ${totalChange <= 0 ? 'verildi' : 'alındı'}`;
+                document.getElementById('dispTotalChange').style.color = totalChange <= 0 ? '#34D399' : '#F87171';
+            } else if (USER.goalType === 'gain') {
+                const totalToGain = goalWeight - startWeight;
+                const gainedSoFar = latestWeight - startWeight;
+                remaining = Math.max(0, goalWeight - latestWeight);
+                if (totalToGain > 0) {
+                    progressPct = Math.min(100, Math.max(0, Math.round((gainedSoFar / totalToGain) * 100)));
+                } else progressPct = 100;
+
+                document.getElementById('dispRemaining').innerText = `${remaining.toFixed(1)} kg kaldı`;
+                document.getElementById('dispTotalChange').innerText = `${totalChange >= 0 ? '+' : ''}${totalChange.toFixed(1)} kg ${totalChange >= 0 ? 'alındı' : 'verildi'}`;
+                document.getElementById('dispTotalChange').style.color = totalChange >= 0 ? '#34D399' : '#F87171';
+            } else {
+                progressPct = 100;
+                document.getElementById('dispRemaining').innerText = `Hedef Korunuyor`;
+                document.getElementById('dispTotalChange').innerText = `${totalChange >= 0 ? '+' : ''}${totalChange.toFixed(1)} kg fark`;
+            }
+
+            document.getElementById('progressPctText').innerText = `%${progressPct} Tamamlandı`;
+            document.getElementById('progressBarFill').style.width = `${progressPct}%`;
+
+            // BMI
+            const bmi = calculateBmi(latestWeight, USER.height);
+            document.getElementById('dispBmiNum').innerText = bmi.val.toFixed(1);
+            document.getElementById('dispBmiNum').style.color = bmi.color;
+            const bBadge = document.getElementById('dispBmiBadge');
+            bBadge.innerText = bmi.cat;
+            bBadge.style.color = bmi.color;
+            bBadge.style.background = `${bmi.color}22`;
+            bBadge.style.borderColor = `${bmi.color}55`;
+            document.getElementById('bmiNeedle').style.left = `${bmi.posPct}%`;
+            document.getElementById('dispIdealWeightRange').innerText = calculateIdealWeightRange(USER.height);
+
+            // Recent history
+            renderRecentHistory();
+        }
+
+        function renderRecentHistory() {
+            const listEl = document.getElementById('recentHistoryList');
+            listEl.innerHTML = '';
+
+            const sorted = [...WEIGHT_LOGS].sort((a,b) => b.date.localeCompare(a.date));
+            if (sorted.length === 0) {
+                listEl.innerHTML = `
+                    <div style="text-align:center; padding:24px 10px; color:var(--text-muted); font-size:13px;">
+                        Henüz kilo kaydı eklemediniz.<br>Yukarıdaki butona basarak ilk kilonuzu ekleyin! 🎯
+                    </div>
+                `;
+                return;
+            }
+
+            // Take top 5
+            const top5 = sorted.slice(0, 5);
+            for (let i = 0; i < top5.length; i++) {
+                const entry = top5[i];
+                let diffHtml = '';
+                if (i < sorted.length - 1) {
+                    const prevEntry = sorted[i + 1];
+                    const diff = entry.weight - prevEntry.weight;
+                    if (diff < 0) {
+                        diffHtml = `<span class="history-diff diff-down">${diff.toFixed(1)} kg</span>`;
+                    } else if (diff > 0) {
+                        diffHtml = `<span class="history-diff diff-up">+${diff.toFixed(1)} kg</span>`;
+                    } else {
+                        diffHtml = `<span class="history-diff diff-same">0.0 kg</span>`;
+                    }
+                } else {
+                    diffHtml = `<span class="history-diff diff-same">İlk Kayıt</span>`;
+                }
+
+                const d = new Date(entry.date);
+                const dateStr = d.toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', weekday: 'short' });
+
+                const card = document.createElement('div');
+                card.className = 'history-card';
+                card.innerHTML = `
+                    <div class="history-left">
+                        <div class="history-mood-icon">${entry.mood ? entry.mood.split(' ')[0] : '⚖️'}</div>
+                        <div>
+                            <div class="history-date">${dateStr}</div>
+                            <div class="history-note">${entry.note || entry.mood || 'Tartı ölçümü'}</div>
+                        </div>
+                    </div>
+                    <div class="history-right">
+                        <div>
+                            <div class="history-weight">${entry.weight.toFixed(1)} kg</div>
+                            <div style="margin-top:2px;">${diffHtml}</div>
+                        </div>
+                        <button class="btn-delete-entry" onclick="deleteEntry('${entry.id}')" title="Sil">✕</button>
+                    </div>
+                `;
+                listEl.appendChild(card);
+            }
+        }
+
+        // Monthly Breakdown Report
+        function renderMonthlyReport() {
+            const container = document.getElementById('monthlyCardsContainer');
+            container.innerHTML = '';
+
+            if (WEIGHT_LOGS.length === 0) {
+                container.innerHTML = `
+                    <div style="text-align:center; padding:30px 10px; color:var(--text-muted); font-size:13px;">
+                        Aylık rapor oluşturulabilmesi için kilo kayıtları eklemeniz gerekmektedir.
+                    </div>
+                `;
+                return;
+            }
+
+            // Group by Month (YYYY-MM)
+            const groups = {};
+            WEIGHT_LOGS.forEach(log => {
+                const ym = log.date.substring(0, 7); // e.g. "2026-11"
+                if (!groups[ym]) groups[ym] = [];
+                groups[ym].push(log);
+            });
+
+            // Sort months descending
+            const sortedMonths = Object.keys(groups).sort((a,b) => b.localeCompare(a));
+            document.getElementById('totalMonthsCount').innerText = `${sortedMonths.length} Ay Kayıtlı`;
+
+            // Total net calculation
+            const latestWeight = getLatestWeight();
+            const totalChange = latestWeight - USER.startWeight;
+            const heroVal = document.getElementById('monthHeroNetChange');
+            if (totalChange < 0) {
+                heroVal.innerHTML = `<span>${totalChange.toFixed(1)} kg</span> <span style="font-size:15px; background:rgba(16,185,129,0.25); color:#34D399; padding:4px 10px; border-radius:12px;">Verildi 📉</span>`;
+            } else if (totalChange > 0) {
+                heroVal.innerHTML = `<span>+${totalChange.toFixed(1)} kg</span> <span style="font-size:15px; background:rgba(239,68,68,0.25); color:#F87171; padding:4px 10px; border-radius:12px;">Alındı 📈</span>`;
+            } else {
+                heroVal.innerHTML = `<span>0.0 kg</span> <span style="font-size:15px; background:rgba(255,255,255,0.15); color:#E2E8F0; padding:4px 10px; border-radius:12px;">Sabit ⚖️</span>`;
+            }
+
+            sortedMonths.forEach(ym => {
+                const logs = groups[ym].sort((a,b) => a.date.localeCompare(b.date));
+                const firstWeight = logs[0].weight;
+                const lastWeight = logs[logs.length - 1].weight;
+                const monthDiff = lastWeight - firstWeight;
+
+                let minW = logs[0].weight;
+                let maxW = logs[0].weight;
+                let sumW = 0;
+                logs.forEach(l => {
+                    if (l.weight < minW) minW = l.weight;
+                    if (l.weight > maxW) maxW = l.weight;
+                    sumW += l.weight;
+                });
+                const avgW = sumW / logs.length;
+
+                // Month Name in Turkish
+                const parts = ym.split('-');
+                const monthDate = new Date(parseInt(parts[0]), parseInt(parts[1]) - 1, 1);
+                const monthName = monthDate.toLocaleDateString('tr-TR', { month: 'long', year: 'numeric' });
+
+                let badgeHtml = '';
+                if (monthDiff < 0) {
+                    badgeHtml = `<div class="month-diff-badge" style="background:rgba(16,185,129,0.2); color:#34D399; border:1px solid rgba(16,185,129,0.4);">
+                        <span>📉</span> ${monthDiff.toFixed(1)} kg Verildi
+                    </div>`;
+                } else if (monthDiff > 0) {
+                    badgeHtml = `<div class="month-diff-badge" style="background:rgba(239,68,68,0.2); color:#F87171; border:1px solid rgba(239,68,68,0.4);">
+                        <span>📈</span> +${monthDiff.toFixed(1)} kg Alındı
+                    </div>`;
+                } else {
+                    badgeHtml = `<div class="month-diff-badge" style="background:rgba(255,255,255,0.1); color:#E2E8F0; border:1px solid var(--border-glass);">
+                        <span>⚖️</span> 0.0 kg Sabit
+                    </div>`;
+                }
+
+                const card = document.createElement('div');
+                card.className = 'month-card-item';
+                card.innerHTML = `
+                    <div class="month-card-header">
+                        <div class="month-name">
+                            <span>📅</span>
+                            <span>${monthName}</span>
+                        </div>
+                        ${badgeHtml}
+                    </div>
+
+                    <div class="month-trio-grid">
+                        <div>
+                            <span>Ay Başı</span>
+                            <strong>${firstWeight.toFixed(1)} kg</strong>
+                        </div>
+                        <div>
+                            <span>Ortalama</span>
+                            <strong style="color:#06B6D4;">${avgW.toFixed(1)} kg</strong>
+                        </div>
+                        <div>
+                            <span>Ay Sonu</span>
+                            <strong>${lastWeight.toFixed(1)} kg</strong>
+                        </div>
+                    </div>
+
+                    <div class="month-meta-footer">
+                        <span>En Düşük: <strong style="color:#34D399;">${minW.toFixed(1)} kg</strong></span>
+                        <span>En Yüksek: <strong style="color:#F87171;">${maxW.toFixed(1)} kg</strong></span>
+                        <span>Tartılma: <strong>${logs.length} gün</strong></span>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        // Chart Rendering (Chart.js)
+        function filterChart(range, el) {
+            haptic();
+            activeChartRange = range;
+            document.querySelectorAll('.chart-filter-btn').forEach(b => b.classList.remove('active'));
+            if (el) el.classList.add('active');
+
+            const labelMap = { '7d': 'Son 7 Gün', '30d': 'Son 30 Gün', '90d': 'Son 3 Ay', 'all': 'Tüm Zamanlar' };
+            document.getElementById('chartRangeLabel').innerText = labelMap[range];
+            renderChart();
+        }
+
+        function renderChart() {
+            if (typeof Chart === 'undefined') return;
+
+            const ctx = document.getElementById('weightChart');
+            if (!ctx) return;
+
+            let sorted = [...WEIGHT_LOGS].sort((a,b) => a.date.localeCompare(b.date));
+            if (sorted.length === 0) {
+                sorted = [{ date: new Date().toISOString().split('T')[0], weight: USER.startWeight }];
+            }
+
+            // Filter by range
+            const now = new Date();
+            let filtered = sorted;
+            if (activeChartRange === '7d') {
+                const cut = new Date(now.getTime() - 7 * 86400000);
+                filtered = sorted.filter(s => new Date(s.date) >= cut);
+            } else if (activeChartRange === '30d') {
+                const cut = new Date(now.getTime() - 30 * 86400000);
+                filtered = sorted.filter(s => new Date(s.date) >= cut);
+            } else if (activeChartRange === '90d') {
+                const cut = new Date(now.getTime() - 90 * 86400000);
+                filtered = sorted.filter(s => new Date(s.date) >= cut);
+            }
+
+            if (filtered.length === 0) filtered = sorted.slice(-7);
+
+            const labels = filtered.map(item => {
+                const p = item.date.split('-');
+                return `${parseInt(p[2])}/${parseInt(p[1])}`;
+            });
+            const dataPoints = filtered.map(item => item.weight);
+
+            // Summary stats
+            let minW = Math.min(...dataPoints);
+            let maxW = Math.max(...dataPoints);
+            let sumW = dataPoints.reduce((a, b) => a + b, 0);
+            let avgW = sumW / dataPoints.length;
+
+            document.getElementById('statLowestWeight').innerText = `${minW.toFixed(1)} kg`;
+            document.getElementById('statHighestWeight').innerText = `${maxW.toFixed(1)} kg`;
+            document.getElementById('statAverageWeight').innerText = `${avgW.toFixed(1)} kg`;
+            document.getElementById('statTotalLogs').innerText = `${WEIGHT_LOGS.length} Gün`;
+            document.getElementById('chartGoalRefText').innerText = `${USER.goalWeight.toFixed(1)} kg`;
+
+            if (chartInstance) {
+                chartInstance.destroy();
+            }
+
+            const chartCtx = ctx.getContext('2d');
+            const gradientFill = chartCtx.createLinearGradient(0, 0, 0, 240);
+            gradientFill.addColorStop(0, 'rgba(16, 185, 129, 0.45)');
+            gradientFill.addColorStop(1, 'rgba(16, 185, 129, 0.0)');
+
+            chartInstance = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: labels,
+                    datasets: [
+                        {
+                            label: 'Kilo (kg)',
+                            data: dataPoints,
+                            borderColor: '#10B981',
+                            borderWidth: 3,
+                            pointBackgroundColor: '#10B981',
+                            pointBorderColor: '#FFF',
+                            pointBorderWidth: 2,
+                            pointRadius: dataPoints.length > 25 ? 2 : 4,
+                            pointHoverRadius: 6,
+                            fill: true,
+                            backgroundColor: gradientFill,
+                            tension: 0.35
+                        },
+                        {
+                            label: 'Hedef Kilo',
+                            data: Array(dataPoints.length).fill(USER.goalWeight),
+                            borderColor: 'rgba(6, 182, 212, 0.65)',
+                            borderWidth: 2,
+                            borderDash: [5, 5],
+                            pointRadius: 0,
+                            fill: false
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            backgroundColor: '#1E293B',
+                            titleColor: '#E2E8F0',
+                            bodyColor: '#34D399',
+                            borderColor: 'rgba(16, 185, 129, 0.4)',
+                            borderWidth: 1,
+                            padding: 10,
+                            callbacks: {
+                                label: (c) => ` ${c.dataset.label}: ${c.raw.toFixed(1)} kg`
+                            }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            grid: { color: 'rgba(255, 255, 255, 0.05)' },
+                            ticks: { color: '#64748B', font: { size: 10 } }
+                        },
+                        y: {
+                            grid: { color: 'rgba(255, 255, 255, 0.05)' },
+                            ticks: { 
+                                color: '#64748B', 
+                                font: { size: 10 },
+                                callback: (v) => v + ' kg'
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        // Profile Tab
+        function renderProfile() {
+            document.getElementById('profileAvatarIcon').innerText = USER.gender === 'female' ? '👩' : '👨';
+            document.getElementById('profileDispName').innerText = USER.name || 'Kullanıcı';
+            const gText = USER.goalType === 'lose' ? 'Kilo Verme' : (USER.goalType === 'gain' ? 'Kilo Alma' : 'Kiloyu Koruma');
+            document.getElementById('profileDispGoal').innerText = `Hedef: ${USER.goalWeight.toFixed(1)} kg (${gText})`;
+
+            document.getElementById('inputProfName').value = USER.name || '';
+            document.getElementById('inputProfHeight').value = USER.height || 175;
+            document.getElementById('inputProfAge').value = USER.age || 28;
+            document.getElementById('inputProfStartWeight').value = USER.startWeight || 80.0;
+            document.getElementById('inputProfGoalWeight').value = USER.goalWeight || 74.0;
+        }
+
+        function saveProfileChanges() {
+            haptic();
+            USER.name = document.getElementById('inputProfName').value.trim() || 'Kullanıcı';
+            USER.height = parseFloat(document.getElementById('inputProfHeight').value) || 175;
+            USER.age = parseInt(document.getElementById('inputProfAge').value) || 28;
+            USER.startWeight = parseFloat(document.getElementById('inputProfStartWeight').value) || 80.0;
+            USER.goalWeight = parseFloat(document.getElementById('inputProfGoalWeight').value) || 74.0;
+
+            saveStoredData();
+            renderAll();
+            showToast('Profil bilgileri kaydedildi!');
+        }
+
+        // Add Weight Modal
+        let modalCurrentWeight = 78.4;
+        let selectedMood = '🔥 Enerjik';
+
+        function openAddModal() {
+            haptic();
+            const latest = getLatestWeight();
+            modalCurrentWeight = parseFloat(latest.toFixed(1));
+            document.getElementById('modalWeightVal').innerText = modalCurrentWeight.toFixed(1);
+
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('modalEntryDate').value = today;
+            document.getElementById('modalEntryNote').value = '';
+
+            document.getElementById('addWeightModal').classList.add('active');
+        }
+
+        function closeAddModal() {
+            document.getElementById('addWeightModal').classList.remove('active');
+        }
+
+        function closeModalOnBg(e) {
+            if (e.target.id === 'addWeightModal') closeAddModal();
+        }
+
+        function adjustEntryWeight(delta) {
+            haptic();
+            modalCurrentWeight = Math.max(30, Math.min(250, modalCurrentWeight + delta));
+            document.getElementById('modalWeightVal').innerText = modalCurrentWeight.toFixed(1);
+        }
+
+        function selectMood(el) {
+            haptic();
+            document.querySelectorAll('.mood-pill').forEach(p => p.classList.remove('active'));
+            el.classList.add('active');
+            selectedMood = el.getAttribute('data-mood');
+        }
+
+        function saveWeightEntry() {
+            haptic();
+            const date = document.getElementById('modalEntryDate').value;
+            const note = document.getElementById('modalEntryNote').value.trim();
+
+            if (!date) {
+                showToast('Lütfen bir tarih seçin', '⚠️');
+                return;
+            }
+
+            // Check if entry for this date already exists
+            const existingIdx = WEIGHT_LOGS.findIndex(l => l.date === date);
+            const entryData = {
+                id: existingIdx >= 0 ? WEIGHT_LOGS[existingIdx].id : 'log_' + Date.now(),
+                date: date,
+                weight: parseFloat(modalCurrentWeight.toFixed(1)),
+                mood: selectedMood,
+                note: note
+            };
+
+            if (existingIdx >= 0) {
+                WEIGHT_LOGS[existingIdx] = entryData;
+            } else {
+                WEIGHT_LOGS.push(entryData);
+            }
+
+            saveStoredData();
+            closeAddModal();
+            renderAll();
+            showToast(`${entryData.weight.toFixed(1)} kg kaydedildi! 🎯`);
+        }
+
+        function deleteEntry(id) {
+            haptic();
+            WEIGHT_LOGS = WEIGHT_LOGS.filter(l => l.id !== id);
+            saveStoredData();
+            renderAll();
+            showToast('Kayıt silindi');
+        }
+
+        // Onboarding Flow
+        let obData = {
+            gender: 'male',
+            name: '',
+            age: 28,
+            height: 178,
+            currentWeight: 80.0,
+            goalType: 'lose',
+            goalWeight: 72.0
+        };
+
+        function openOnboarding() {
+            document.getElementById('onboardingScreen').classList.add('active');
+            goObStep(1);
+        }
+
+        function goObStep(stepNum) {
+            haptic();
+            document.querySelectorAll('.ob-step').forEach(s => s.classList.remove('active'));
+            document.getElementById('obStep' + stepNum).classList.add('active');
+        }
+
+        function chooseGender(g) {
+            haptic();
+            obData.gender = g;
+            document.getElementById('genderMale').classList.toggle('active', g === 'male');
+            document.getElementById('genderFemale').classList.toggle('active', g === 'female');
+        }
+
+        function chooseGoalType(gt) {
+            haptic();
+            obData.goalType = gt;
+            document.getElementById('goalLose').classList.toggle('active', gt === 'lose');
+            document.getElementById('goalKeep').classList.toggle('active', gt === 'keep');
+            document.getElementById('goalGain').classList.toggle('active', gt === 'gain');
+
+            // Suggest goal weight
+            const curW = parseFloat(document.getElementById('obInputCurrentWeight').value) || 80.0;
+            const gwInput = document.getElementById('obInputGoalWeight');
+            if (gt === 'lose') {
+                gwInput.value = (curW - 6.0).toFixed(1);
+            } else if (gt === 'gain') {
+                gwInput.value = (curW + 5.0).toFixed(1);
+            } else {
+                gwInput.value = curW.toFixed(1);
+            }
+        }
+
+        function finishOnboarding() {
+            haptic();
+            obData.name = document.getElementById('obInputName').value.trim() || 'Kullanıcı';
+            obData.age = parseInt(document.getElementById('obInputAge').value) || 28;
+            obData.height = parseFloat(document.getElementById('obInputHeight').value) || 178;
+            obData.currentWeight = parseFloat(document.getElementById('obInputCurrentWeight').value) || 80.0;
+            obData.goalWeight = parseFloat(document.getElementById('obInputGoalWeight').value) || 72.0;
+
+            USER = {
+                gender: obData.gender,
+                name: obData.name,
+                age: obData.age,
+                height: obData.height,
+                startWeight: obData.currentWeight,
+                goalWeight: obData.goalWeight,
+                goalType: obData.goalType
+            };
+
+            // Add first entry
+            const today = new Date().toISOString().split('T')[0];
+            WEIGHT_LOGS = [
+                {
+                    id: 'log_' + Date.now(),
+                    date: today,
+                    weight: obData.currentWeight,
+                    mood: '🔥 Enerjik',
+                    note: 'Başlangıç kilosu kaydedildi'
+                }
+            ];
+
+            localStorage.setItem('formix_onboarded', 'true');
+            saveStoredData();
+
+            document.getElementById('onboardingScreen').classList.remove('active');
+            renderAll();
+            showToast(`Hoş geldin, ${USER.name}! Başarılar dileriz! 🎉`);
+        }
+
+        // Demo sample data loader for quick testing of monthly & graphs
+        function loadDemoSampleData() {
+            haptic();
+            const now = new Date();
+            const demoLogs = [];
+            const startW = 83.5;
+            let current = startW;
+
+            // Generate 60 days of realistic gradual progress
+            for (let i = 60; i >= 0; i--) {
+                const d = new Date(now.getTime() - i * 86400000);
+                const dateStr = d.toISOString().split('T')[0];
+                
+                // Slight realistic fluctuation with downward trend
+                const noise = (Math.random() - 0.55) * 0.4;
+                current = Math.max(72, current + noise - 0.08);
+
+                const moods = ['🔥 Enerjik', '💪 Harika', '⚖️ Normal', '😴 Yorgun'];
+                const mood = moods[Math.floor(Math.random() * moods.length)];
+
+                demoLogs.push({
+                    id: 'demo_' + i,
+                    date: dateStr,
+                    weight: parseFloat(current.toFixed(1)),
+                    mood: mood,
+                    note: i % 10 === 0 ? 'Haftalık tartı kontrolü' : ''
+                });
+            }
+
+            USER = {
+                gender: 'male',
+                name: 'Ahmet',
+                age: 29,
+                height: 180,
+                startWeight: 83.5,
+                goalWeight: 75.0,
+                goalType: 'lose'
+            };
+            WEIGHT_LOGS = demoLogs;
+            saveStoredData();
+            renderAll();
+            switchNavTab('dashboard');
+            showToast('3 Aylık Örnek Veri Yüklendi! ✨');
+        }
+
+        function shareProgressText() {
+            haptic();
+            const cur = getLatestWeight();
+            const diff = cur - USER.startWeight;
+            const text = `⚖️ Formix ile kilo takibim:\n` +
+                `• Başlangıç: ${USER.startWeight.toFixed(1)} kg\n` +
+                `• Şu An: ${cur.toFixed(1)} kg (${diff <= 0 ? '' : '+'}${diff.toFixed(1)} kg)\n` +
+                `• Hedef: ${USER.goalWeight.toFixed(1)} kg\n` +
+                `Formix ile her gün düzenli formdayım! 💪🔥`;
+
+            if (window.AndroidBridge && window.AndroidBridge.shareProgress) {
+                window.AndroidBridge.shareProgress(text);
+            } else if (navigator.share) {
+                navigator.share({ title: 'Formix Gelişimim', text }).catch(() => {});
+            } else {
+                navigator.clipboard.writeText(text);
+                showToast('Gelişim panoya kopyalandı! 📋');
+            }
+        }
+
+        function resetAllData() {
+            haptic();
+            if (confirm("Tüm kilo kayıtları ve profil bilgileriniz silinsin mi?")) {
+                localStorage.clear();
+                USER = { gender: 'male', name: '', age: 28, height: 178, startWeight: 80, goalWeight: 74, goalType: 'lose' };
+                WEIGHT_LOGS = [];
+                openOnboarding();
+                showToast('Tüm veriler sıfırlandı');
+            }
+        }
+
+        // Android back button support
+        window.handleAppBack = function() {
+            const addModal = document.getElementById('addWeightModal');
+            if (addModal && addModal.classList.contains('active')) {
+                closeAddModal();
+                return;
+            }
+            const activeTab = document.querySelector('.tab-view.active');
+            if (activeTab && activeTab.id !== 'tab-dashboard') {
+                switchNavTab('dashboard');
+                return;
+            }
+            if (window.AndroidBridge && window.AndroidBridge.showToast) {
+                // Exit app handled by system
+            }
+        };
+    </script>
+</body>
+</html>

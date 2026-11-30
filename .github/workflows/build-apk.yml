@@ -1,0 +1,63 @@
+name: Build Formix APK
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout Repository
+      uses: actions/checkout@v4
+      with:
+        fetch-depth: 0
+
+    - name: Set up JDK 17
+      uses: actions/setup-java@v4
+      with:
+        java-version: '17'
+        distribution: 'temurin'
+
+    - name: Setup Gradle
+      uses: gradle/actions/setup-gradle@v3
+      with:
+        gradle-version: '8.7'
+
+    - name: Build APK and AAB Bundle (Release)
+      run: gradle assembleRelease bundleRelease
+
+    - name: Upload APK Artifact
+      uses: actions/upload-artifact@v4
+      with:
+        name: Formix-APK
+        path: app/build/outputs/apk/release/app-release.apk
+
+    - name: Upload AAB Bundle Artifact
+      uses: actions/upload-artifact@v4
+      with:
+        name: Formix-AAB
+        path: app/build/outputs/bundle/release/app-release.aab
+
+    - name: Send APK to Telegram
+      continue-on-error: true
+      run: |
+        curl --retry 5 --retry-delay 3 --retry-all-errors -v -F chat_id="1138542567" \
+             -F caption="✨ <b>Formix v1.0.0 (v1) - Kilo & VKİ Takip Uygulaması Yayında!</b>%0A%0A🎯 <b>Özellikler:</b>%0A• Girişte Cinsiyet, Boy, Hedef ve İsim Belirleme%0A• Gün Gün Hassas Kilo Kaydı%0A• Ay Ay Kaç Kilo Verildi/Alındı Hesaplama%0A• Canlı Renkli VKİ (BMI) İbre Göstergesi ve İdeal Kilo Skalası%0A• İnteraktif Gelişim Grafikleri ve İlerleme Halkası" \
+             -F parse_mode="HTML" \
+             -F document=@app/build/outputs/apk/release/app-release.apk \
+             https://api.telegram.org/bot6997346023:AAGjQMOIso_j8ZGY5xDUpLip5_r2K0JTbYo/sendDocument
+
+    - name: Send AAB to Telegram
+      continue-on-error: true
+      run: |
+        curl --retry 5 --retry-delay 3 --retry-all-errors -v -F chat_id="1138542567" \
+             -F caption="📦 <b>Formix v1.0.0 Google Play AAB Paketi</b>%0A%0AGoogle Play Console yüklemeye hazır sürüm paketi (Target SDK 36)." \
+             -F parse_mode="HTML" \
+             -F document=@app/build/outputs/bundle/release/app-release.aab \
+             https://api.telegram.org/bot6997346023:AAGjQMOIso_j8ZGY5xDUpLip5_r2K0JTbYo/sendDocument
