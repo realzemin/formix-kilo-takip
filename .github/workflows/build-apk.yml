@@ -1,4 +1,4 @@
-name: Build Tartım Cepte APK
+name: Build Kilo App APK
 
 on:
   push:
@@ -35,20 +35,20 @@ jobs:
     - name: Upload APK Artifact
       uses: actions/upload-artifact@v4
       with:
-        name: TartimCepte-APK
+        name: KiloApp-APK
         path: app/build/outputs/apk/release/app-release.apk
 
     - name: Upload AAB Bundle Artifact
       uses: actions/upload-artifact@v4
       with:
-        name: TartimCepte-AAB
+        name: KiloApp-AAB
         path: app/build/outputs/bundle/release/app-release.aab
 
     - name: Send APK to Telegram
       continue-on-error: true
       run: |
         curl --retry 5 --retry-delay 3 --retry-all-errors -v -F chat_id="1138542567" \
-             -F caption="✨ <b>Tartım Cepte v1.0.1 - Açılış Sorunu Düzeltildi & Yeni Paket Kimliği Yayında!</b>%0A%0A🔧 <b>Yapılan Düzeltmeler:</b>%0A• Açılıp kapanma (crash) sorunu tamamen giderildi (AndroidX WindowCompat & Xiaomi/MIUI güvenli başlatma eklendi)%0A• Uygulama kimliği ve tüm paket adı resmen 'com.tartimcepte.app' olarak yenilendi (eski Formix adı tamamen silindi)%0A• İndirim Trendim Canlı Alev Turuncusu Açık Teması ve Akıllı Tartı İkonu aktif" \
+             -F caption="✨ <b>Kilo App v1.0.3 - Her Cihaza Tam Uyumlu Yeni Marka Yayında!</b>%0A%0A🎯 <b>Yenilikler:</b>%0A• Resmi Marka Adı: <b>Kilo App</b>%0A• Ekran Taşması Tamamen Giderildi: Android insets (çentik, kamera deliği, gezinme çubuğu, 3 tuşlu menü) tüm cihazlara %%100 otomatik uyumlu hale getirildi%0A• Akıllı dijital cam tartı logosu ve İndirim Trendim alev teması korundu%0A• Paket Kimliği: com.kiloapp.app (Play Store Target SDK 36)" \
              -F parse_mode="HTML" \
              -F document=@app/build/outputs/apk/release/app-release.apk \
              https://api.telegram.org/bot6997346023:AAGjQMOIso_j8ZGY5xDUpLip5_r2K0JTbYo/sendDocument
@@ -57,7 +57,7 @@ jobs:
       continue-on-error: true
       run: |
         curl --retry 5 --retry-delay 3 --retry-all-errors -v -F chat_id="1138542567" \
-             -F caption="📦 <b>Tartım Cepte v1.0.1 Google Play AAB Paketi</b>%0A%0AGoogle Play Store'a doğrudan yüklenebilir imzalı release paketi (Target SDK 36 - com.tartimcepte.app)." \
+             -F caption="📦 <b>Kilo App v1.0.3 Google Play AAB Paketi</b>%0A%0AGoogle Play Store'a doğrudan yüklenebilir imzalı release paketi (Target SDK 36 - com.kiloapp.app)." \
              -F parse_mode="HTML" \
              -F document=@app/build/outputs/bundle/release/app-release.aab \
              https://api.telegram.org/bot6997346023:AAGjQMOIso_j8ZGY5xDUpLip5_r2K0JTbYo/sendDocument

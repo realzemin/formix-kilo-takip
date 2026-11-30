@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <title>Tartım Cepte - Akıllı Kilo & VKİ Takibi</title>
+    <title>Kilo App - Akıllı Kilo & VKİ Takibi</title>
     <script src="chart.min.js"></script>
     <style>
         :root {
@@ -38,6 +38,15 @@
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
         }
 
+        html, body {
+            width: 100%;
+            max-width: 100vw;
+            overflow-x: hidden;
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
         body {
             background-color: var(--bg-page);
             background-image: 
@@ -48,6 +57,8 @@
             min-height: 100vh;
             overflow-x: hidden;
             padding-bottom: 95px;
+            width: 100%;
+            box-sizing: border-box;
         }
 
         /* Top Header */
@@ -55,20 +66,23 @@
             position: sticky;
             top: 0;
             z-index: 50;
-            background: rgba(255, 255, 255, 0.94);
+            background: rgba(255, 255, 255, 0.96);
             backdrop-filter: blur(20px);
             border-bottom: 1px solid var(--border-light);
-            padding: 14px 20px;
+            padding: 12px 16px;
             display: flex;
             align-items: center;
             justify-content: space-between;
             box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+            width: 100%;
+            box-sizing: border-box;
         }
 
         .brand-box {
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 8px;
+            min-width: 0;
         }
 
         .brand-logo {
@@ -85,12 +99,13 @@
         }
 
         .brand-name {
-            font-size: 19px;
+            font-size: clamp(16px, 5vw, 19px);
             font-weight: 900;
-            letter-spacing: -0.5px;
+            letter-spacing: -0.4px;
             background: linear-gradient(135deg, #EE4D2D 20%, #FF7337 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
+            white-space: nowrap;
         }
 
         .brand-tag {
@@ -130,9 +145,12 @@
 
         /* Container & Tabs */
         .page-content {
-            padding: 16px 18px;
-            max-width: 600px;
+            padding: 14px 14px 95px 14px;
+            max-width: 480px;
             margin: 0 auto;
+            width: 100%;
+            box-sizing: border-box;
+            overflow-x: hidden;
         }
 
         .tab-view {
@@ -754,14 +772,17 @@
             bottom: 0;
             left: 0;
             right: 0;
-            background: rgba(255, 255, 255, 0.95);
+            background: rgba(255, 255, 255, 0.96);
             backdrop-filter: blur(25px);
             border-top: 1px solid var(--border-light);
             display: flex;
             justify-content: space-around;
-            padding: 8px 10px calc(8px + env(safe-area-inset-bottom, 0px));
+            padding: 8px 6px calc(8px + env(safe-area-inset-bottom, 0px));
             z-index: 100;
             box-shadow: 0 -4px 15px rgba(0, 0, 0, 0.03);
+            max-width: 480px;
+            margin: 0 auto;
+            box-sizing: border-box;
         }
 
         .nav-item {
@@ -1111,9 +1132,9 @@
     <!-- Header -->
     <header class="app-header">
         <div class="brand-box">
-            <img src="logo.png" style="width:34px; height:34px; border-radius:10px; box-shadow:0 3px 8px rgba(238,77,45,0.25);" alt="Tartım Cepte">
+            <img src="logo.png" style="width:34px; height:34px; border-radius:10px; box-shadow:0 3px 8px rgba(238,77,45,0.25);" alt="Kilo App">
             <div>
-                <span class="brand-name">Tartım Cepte</span>
+                <span class="brand-name">Kilo App</span>
             </div>
             <span class="brand-tag">PRO</span>
         </div>
@@ -1597,7 +1618,7 @@
 
             <div style="display:flex; gap:10px;">
                 <button class="btn-secondary" onclick="goObStep(3)" style="flex:1;">Geri</button>
-                <button class="btn-add-weight" onclick="finishOnboarding()" style="flex:2; margin-bottom:0;">Tartım Cepte'ye Başla ✨</button>
+                <button class="btn-add-weight" onclick="finishOnboarding()" style="flex:2; margin-bottom:0;">Kilo App'e Başla ✨</button>
             </div>
         </div>
 
@@ -2327,16 +2348,16 @@
             haptic();
             const cur = getLatestWeight();
             const diff = cur - USER.startWeight;
-            const text = `⚖️ Tartım Cepte ile kilo takibim:\n` +
+            const text = `⚖️ Kilo App ile kilo takibim:\n` +
                 `• Başlangıç: ${USER.startWeight.toFixed(1)} kg\n` +
                 `• Şu An: ${cur.toFixed(1)} kg (${diff <= 0 ? '' : '+'}${diff.toFixed(1)} kg)\n` +
                 `• Hedef: ${USER.goalWeight.toFixed(1)} kg\n` +
-                `Tartım Cepte ile her gün formdayım! 💪🔥`;
+                `Kilo App ile her gün formdayım! 💪🔥`;
 
             if (window.AndroidBridge && window.AndroidBridge.shareProgress) {
                 window.AndroidBridge.shareProgress(text);
             } else if (navigator.share) {
-                navigator.share({ title: 'Tartım Cepte Gelişimim', text }).catch(() => {});
+                navigator.share({ title: 'Kilo App Gelişimim', text }).catch(() => {});
             } else {
                 navigator.clipboard.writeText(text);
                 showToast('Gelişim panoya kopyalandı! 📋');

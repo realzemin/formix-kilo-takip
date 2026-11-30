@@ -1,4 +1,4 @@
-package com.tartimcepte.app;
+package com.kiloapp.app;
 
 import android.annotation.SuppressLint;
 import android.content.Context;
@@ -21,7 +21,10 @@ import android.widget.Toast;
 
 import androidx.activity.OnBackPressedCallback;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
+import androidx.core.view.WindowInsetsCompat;
 import androidx.core.view.WindowInsetsControllerCompat;
 import androidx.webkit.WebViewAssetLoader;
 
@@ -35,23 +38,33 @@ public class MainActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-        try {
-            // Immersive clean light status bar and navigation bar
-            getWindow().setStatusBarColor(Color.parseColor("#FFFFFF"));
-            getWindow().setNavigationBarColor(Color.parseColor("#FFFFFF"));
+        // Edge-to-edge window configuration with clean light system bars
+        WindowCompat.setDecorFitsSystemWindows(getWindow(), false);
+        getWindow().setStatusBarColor(Color.parseColor("#FFFFFF"));
+        getWindow().setNavigationBarColor(Color.parseColor("#FFFFFF"));
 
+        setContentView(R.layout.activity_main);
+
+        // Responsive insets for all devices (cutouts, punch-holes, status bar, gesture pill, 3-button nav)
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.mainRoot), (v, windowInsets) -> {
+            Insets insets = windowInsets.getInsets(
+                WindowInsetsCompat.Type.systemBars() |
+                WindowInsetsCompat.Type.displayCutout()
+            );
+            v.setPadding(insets.left, insets.top, insets.right, insets.bottom);
+            return windowInsets;
+        });
+
+        // Safe light status and nav bar icons
+        try {
             WindowInsetsControllerCompat insetsController = WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView());
             if (insetsController != null) {
                 insetsController.setAppearanceLightStatusBars(true);
                 insetsController.setAppearanceLightNavigationBars(true);
             }
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
+        } catch (Exception ignored) {}
 
-        setContentView(R.layout.activity_main);
-
-        prefs = getSharedPreferences("TartimCepteData", Context.MODE_PRIVATE);
+        prefs = getSharedPreferences("KiloAppData", Context.MODE_PRIVATE);
         webView = findViewById(R.id.webView);
 
         WebSettings ws = webView.getSettings();
@@ -60,9 +73,13 @@ public class MainActivity extends AppCompatActivity {
         ws.setDatabaseEnabled(true);
         ws.setAllowFileAccess(true);
         ws.setAllowContentAccess(true);
+        ws.setLoadsImagesAutomatically(true);
         ws.setCacheMode(WebSettings.LOAD_DEFAULT);
         ws.setUseWideViewPort(true);
         ws.setLoadWithOverviewMode(true);
+        ws.setSupportZoom(false);
+        ws.setBuiltInZoomControls(false);
+        ws.setDisplayZoomControls(false);
         ws.setTextZoom(100);
 
         final WebViewAssetLoader assetLoader = new WebViewAssetLoader.Builder()

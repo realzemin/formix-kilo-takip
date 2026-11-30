@@ -13,5 +13,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "TartimCepte"
+rootProject.name = "KiloApp"
 include ':app'
