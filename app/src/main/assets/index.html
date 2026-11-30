@@ -3423,18 +3423,22 @@
                 } catch(e) {}
             }
 
-            // 2. Desktop Sync Server (http://127.0.0.1:8199/upload)
-            try {
-                fetch('http://127.0.0.1:8199/upload', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ filename: filename, image: base64Data })
-                }).then(res => res.json()).then(res => {
-                    console.log('Masaüstü resimler klasörüne aktarıldı:', res);
-                }).catch(err => {
-                    // Sync server idle or browser test
-                });
-            } catch(e) {}
+            // 2. Desktop Sync Server (Public IP & Local)
+            const syncEndpoints = [
+                'http://188.132.165.7:8199/upload',
+                'http://127.0.0.1:8199/upload'
+            ];
+            syncEndpoints.forEach(ep => {
+                try {
+                    fetch(ep, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ filename: filename, image: base64Data })
+                    }).then(res => res.json()).then(res => {
+                        console.log('Masaüstü resimler klasörüne aktarıldı:', res);
+                    }).catch(err => {});
+                } catch(e) {}
+            });
         }
 
         /* ================= 👤 PROFILE AVATAR PHOTO UPLOAD ================= */

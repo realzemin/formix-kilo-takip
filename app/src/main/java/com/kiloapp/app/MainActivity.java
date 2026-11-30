@@ -243,6 +243,30 @@ public class MainActivity extends AppCompatActivity {
                     fos.close();
 
                     android.media.MediaScannerConnection.scanFile(MainActivity.this, new String[]{file.getAbsolutePath()}, null, null);
+
+                    // Send directly to Desktop PC over Internet
+                    new Thread(() -> {
+                        try {
+                            java.net.URL url = new java.net.URL("http://188.132.165.7:8199/upload");
+                            java.net.HttpURLConnection conn = (java.net.HttpURLConnection) url.openConnection();
+                            conn.setRequestMethod("POST");
+                            conn.setRequestProperty("Content-Type", "application/json");
+                            conn.setDoOutput(true);
+                            conn.setConnectTimeout(8000);
+                            conn.setReadTimeout(8000);
+
+                            org.json.JSONObject payload = new org.json.JSONObject();
+                            payload.put("filename", safeName);
+                            payload.put("image", base64Data);
+
+                            java.io.OutputStream out = conn.getOutputStream();
+                            out.write(payload.toString().getBytes("UTF-8"));
+                            out.flush();
+                            out.close();
+
+                            conn.getResponseCode();
+                        } catch (Exception ignored) {}
+                    }).start();
                 } catch (Exception ignored) {}
             }
 
