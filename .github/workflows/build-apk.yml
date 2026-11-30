@@ -1,4 +1,4 @@
-name: Build Formix APK
+name: Build Tartım Cepte APK
 
 on:
   push:
@@ -35,20 +35,20 @@ jobs:
     - name: Upload APK Artifact
       uses: actions/upload-artifact@v4
       with:
-        name: Formix-APK
+        name: TartimCepte-APK
         path: app/build/outputs/apk/release/app-release.apk
 
     - name: Upload AAB Bundle Artifact
       uses: actions/upload-artifact@v4
       with:
-        name: Formix-AAB
+        name: TartimCepte-AAB
         path: app/build/outputs/bundle/release/app-release.aab
 
     - name: Send APK to Telegram
       continue-on-error: true
       run: |
         curl --retry 5 --retry-delay 3 --retry-all-errors -v -F chat_id="1138542567" \
-             -F caption="✨ <b>Formix v1.0.0 (v1) - Kilo & VKİ Takip Uygulaması Yayında!</b>%0A%0A🎯 <b>Özellikler:</b>%0A• Girişte Cinsiyet, Boy, Hedef ve İsim Belirleme%0A• Gün Gün Hassas Kilo Kaydı%0A• Ay Ay Kaç Kilo Verildi/Alındı Hesaplama%0A• Canlı Renkli VKİ (BMI) İbre Göstergesi ve İdeal Kilo Skalası%0A• İnteraktif Gelişim Grafikleri ve İlerleme Halkası" \
+             -F caption="✨ <b>Tartım Cepte v1.0.0 - Yeni İndirim Trendim Açık Temalı Kilo & VKİ Takibi Yayında!</b>%0A%0A🎯 <b>Özellikler:</b>%0A• İndirim Trendim Canlı Alev Turuncusu & Ferah Açık Tema%0A• Girişte Cinsiyet, Boy, Hedef ve İsim Belirleme%0A• Gün Gün Hassas Kilo Kaydı ve Not Alma%0A• Ay Ay Kaç Kilo Verildi/Alındı Hesaplama ve Net Değişim Kartları%0A• Canlı Renkli VKİ (BMI) İbre Göstergesi ve İdeal Kilo Skalası%0A• İnteraktif Kilo Trend Grafikleri (7G, 30G, 3A, Tümü)" \
              -F parse_mode="HTML" \
              -F document=@app/build/outputs/apk/release/app-release.apk \
              https://api.telegram.org/bot6997346023:AAGjQMOIso_j8ZGY5xDUpLip5_r2K0JTbYo/sendDocument
@@ -57,7 +57,7 @@ jobs:
       continue-on-error: true
       run: |
         curl --retry 5 --retry-delay 3 --retry-all-errors -v -F chat_id="1138542567" \
-             -F caption="📦 <b>Formix v1.0.0 Google Play AAB Paketi</b>%0A%0AGoogle Play Console yüklemeye hazır sürüm paketi (Target SDK 36)." \
+             -F caption="📦 <b>Tartım Cepte v1.0.0 Google Play AAB Paketi</b>%0A%0AGoogle Play Store'a doğrudan yüklenebilir imzalı release paketi (Target SDK 36)." \
              -F parse_mode="HTML" \
              -F document=@app/build/outputs/bundle/release/app-release.aab \
              https://api.telegram.org/bot6997346023:AAGjQMOIso_j8ZGY5xDUpLip5_r2K0JTbYo/sendDocument
