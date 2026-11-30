@@ -216,7 +216,7 @@ public class MainActivity extends AppCompatActivity {
                     sendIntent.setAction(Intent.ACTION_SEND);
                     String shareText = "🔥 KiloApp - Sağlıklı Kilo Takibi & Fit Yaşam!\n\n" +
                         "Günlük kilo takibi, dinamik VKİ hesaplama, su sayacı, aralıklı oruç ve önce/sonra fotoğraf stüdyosu ile hedefine kolayca ulaş:\n" +
-                        "📲 Google Play: https://play.google.com/store/apps/details?id=com.kiloapp.kilotakibi";
+                        "📲 Google Play: https://play.google.com/store/apps/details?id=com.kiloapp.app";
                     sendIntent.putExtra(Intent.EXTRA_TEXT, shareText);
                     sendIntent.setType("text/plain");
                     Intent shareIntent = Intent.createChooser(sendIntent, "KiloApp'i Paylaş");

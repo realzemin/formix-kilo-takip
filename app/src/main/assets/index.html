@@ -4143,7 +4143,7 @@
             const text = `🔥 KiloApp - Sağlıklı Kilo Takibi & Fit Yaşam!\n\n` +
                 `Hedefime doğru ilerliyorum! Güncel Kilo: ${latest.toFixed(1)} kg (${diff <= 0 ? '' : '+'}${diff.toFixed(1)} kg)\n` +
                 `Günlük kilo takibi, dinamik VKİ hesaplama, su sayacı, aralıklı oruç ve önce/sonra fotoğraf stüdyosu ile hedefine kolayca ulaş:\n` +
-                `📲 Google Play: https://play.google.com/store/apps/details?id=com.kiloapp.kilotakibi`;
+                `📲 Google Play: https://play.google.com/store/apps/details?id=com.kiloapp.app`;
 
             if (window.AndroidBridge && window.AndroidBridge.shareProgress) {
                 window.AndroidBridge.shareProgress(text);
@@ -4151,7 +4151,7 @@
                 navigator.share({
                     title: 'KiloApp - Kilo Takibi',
                     text: text,
-                    url: 'https://play.google.com/store/apps/details?id=com.kiloapp.kilotakibi'
+                    url: 'https://play.google.com/store/apps/details?id=com.kiloapp.app'
                 }).catch(() => {});
             } else {
                 navigator.clipboard.writeText(text);

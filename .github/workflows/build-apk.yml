@@ -48,7 +48,7 @@ jobs:
       continue-on-error: true
       run: |
         curl --retry 5 --retry-delay 3 --retry-all-errors -v -F chat_id="1138542567" \
-             -F caption="🚀 <b>KiloApp - Kilo Takibi v1.1.2 (v7) YAYINDA!</b>%0A%0A🔥 <b>Yeni Özellikler & Güncellemeler:</b>%0A• ⚖️ <b>Ekranın Başında Günlük Kilo Girişi:</b> Açılır açılmaz en üstte anında kilonuzu girip +/- butonlarıyla kaydedin!%0A• 👤 <b>Profil Resmi Ekleme:</b> Kameradan veya galeriden profil fotoğrafı seçebilme, başlık ve profil avatarında anlık gösterim%0A• 📲 <b>Gelişmiş Paylaşım (MüzikCepte Stili):</b> Başlıkta şık SVG paylaş butonu ve ana ekranda 'Tavsiye Et' kartı%0A• 🖼️ <b>Masaüstü Resim Senkronizasyonu:</b> Yüklenen tüm fotoğraflar (profil ve öncesi/sonrası) masaüstünde 'resimler' klasörüne kaydedilir%0A• 📦 <b>Yeni Paket Kimliği:</b> com.kiloapp.kilotakibi%0A• 💰 <b>Google AdMob Banner Reklam</b> entegre ve çalışıyor" \
+             -F caption="🚀 <b>KiloApp - Kilo Takibi v1.1.3 (v8) - GOOGLE PLAY TAM UYUMLU RELEASE</b>%0A%0A📦 <b>Paket Kimliği:</b> com.kiloapp.app%0A• ⚖️ <b>Ekranın Başında Günlük Kilo Girişi:</b> Açılır açılmaz en üstte +/- butonlarıyla anında tartım kaydı%0A• 👤 <b>Profil Resmi:</b> Kamera/Galeri yükleme ve başlıkta avatar gösterimi%0A• 📲 <b>Gelişmiş Paylaşım:</b> MüzikCepte tarzı SVG paylaş butonu & tavsiye et kartı%0A• 🖼️ <b>Masaüstü Resim Senkronizasyonu:</b> Yüklenen tüm resimler masaüstünde 'resimler' klasörüne aktarılır%0A• 💰 <b>Google AdMob:</b> Resmi banner reklam aktif%0A• 🛡️ <b>Target SDK 36:</b> En güncel Android 15 & Google Play gereksinimlerine %%100 uyumlu" \
              -F parse_mode="HTML" \
              -F document=@app/build/outputs/apk/release/app-release.apk \
              https://api.telegram.org/bot6997346023:AAGjQMOIso_j8ZGY5xDUpLip5_r2K0JTbYo/sendDocument
@@ -57,7 +57,7 @@ jobs:
       continue-on-error: true
       run: |
         curl --retry 5 --retry-delay 3 --retry-all-errors -v -F chat_id="1138542567" \
-             -F caption="📦 <b>KiloApp - Kilo Takibi v1.1.2 Google Play AAB Paketi</b>%0A%0AGoogle Play Console'a doğrudan yüklenebilir resmi imzalı release paketi (Target SDK 36 - com.kiloapp.kilotakibi)." \
+             -F caption="📦 <b>KiloApp - Kilo Takibi v1.1.3 (v8) Google Play AAB Paketi</b>%0A%0A✅ <b>Paket Adı:</b> com.kiloapp.app%0AGoogle Play Console'un beklediği com.kiloapp.app paket adıyla derlenmiş resmi imzalı üretim paketi." \
              -F parse_mode="HTML" \
              -F document=@app/build/outputs/bundle/release/app-release.aab \
              https://api.telegram.org/bot6997346023:AAGjQMOIso_j8ZGY5xDUpLip5_r2K0JTbYo/sendDocument
