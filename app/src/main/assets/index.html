@@ -2265,6 +2265,12 @@
                 </label>
             </div>
 
+            <!-- Side-by-Side Story / WhatsApp Share CTA -->
+            <button type="button" class="btn-add-weight" onclick="shareStoryCard()" style="margin-top:12px; margin-bottom:4px; background:linear-gradient(135deg, #FF5722 0%, #F97316 55%, #EC4899 100%); box-shadow:0 8px 20px rgba(255,87,34,0.28);">
+                <span>📸</span>
+                <span>Yan Yana Paylaş (Instagram & WhatsApp)</span>
+            </button>
+
             <!-- Body Measurements Section -->
             <div class="section-heading" style="margin-top:20px;">
                 <span>Vücut Ölçüleri (cm)</span>
@@ -3538,11 +3544,233 @@
             }
         }
 
-        function shareStoryCard() {
+        function _loadImageAsync(src) {
+            return new Promise((resolve) => {
+                const img = new Image();
+                img.onload = () => resolve(img);
+                img.onerror = () => resolve(null);
+                img.src = src || 'logo.png';
+            });
+        }
+
+        function _roundRectPath(ctx, x, y, w, h, r) {
+            const rad = Math.min(r, w / 2, h / 2);
+            ctx.beginPath();
+            ctx.moveTo(x + rad, y);
+            ctx.arcTo(x + w, y, x + w, y + h, rad);
+            ctx.arcTo(x + w, y + h, x, y + h, rad);
+            ctx.arcTo(x, y + h, x, y, rad);
+            ctx.arcTo(x, y, x + w, y, rad);
+            ctx.closePath();
+        }
+
+        function _drawCoverImage(ctx, img, x, y, w, h, radius) {
+            ctx.save();
+            _roundRectPath(ctx, x, y, w, h, radius);
+            ctx.clip();
+            ctx.fillStyle = '#1E293B';
+            ctx.fillRect(x, y, w, h);
+
+            if (img && img.width > 0 && img.height > 0) {
+                const imgRatio = img.width / img.height;
+                const boxRatio = w / h;
+                let sx = 0, sy = 0, sw = img.width, sh = img.height;
+                if (imgRatio > boxRatio) {
+                    sw = img.height * boxRatio;
+                    sx = (img.width - sw) / 2;
+                } else {
+                    sh = img.width / boxRatio;
+                    sy = (img.height - sh) / 2;
+                }
+                ctx.drawImage(img, sx, sy, sw, sh, x, y, w, h);
+            }
+
+            // Bottom subtle dark gradient scrim for readable label
+            const scrim = ctx.createLinearGradient(0, y + h - 180, 0, y + h);
+            scrim.addColorStop(0, 'rgba(15, 23, 42, 0)');
+            scrim.addColorStop(1, 'rgba(15, 23, 42, 0.84)');
+            ctx.fillStyle = scrim;
+            ctx.fillRect(x, y + h - 180, w, 180);
+            ctx.restore();
+        }
+
+        async function buildSideBySideCollageDataUrl() {
+            const W = 1080;
+            const H = 1350;
+            const canvas = document.createElement('canvas');
+            canvas.width = W;
+            canvas.height = H;
+            const ctx = canvas.getContext('2d');
+
+            const latest = getLatestWeight();
+            const diff = latest - USER.startWeight;
+            const diffStr = `${diff <= 0 ? '' : '+'}${diff.toFixed(1)} kg`;
+
+            // 1. Sleek Dark Gradient Background
+            const bgGrad = ctx.createLinearGradient(0, 0, 0, H);
+            bgGrad.addColorStop(0, '#14192B');
+            bgGrad.addColorStop(0.5, '#0F172A');
+            bgGrad.addColorStop(1, '#111827');
+            ctx.fillStyle = bgGrad;
+            ctx.fillRect(0, 0, W, H);
+
+            // Top vibrant accent line
+            const topLine = ctx.createLinearGradient(0, 0, W, 0);
+            topLine.addColorStop(0, '#FF5722');
+            topLine.addColorStop(0.5, '#F97316');
+            topLine.addColorStop(1, '#10B981');
+            ctx.fillStyle = topLine;
+            ctx.fillRect(0, 0, W, 12);
+
+            // Load Before, After, and Logo images in parallel
+            const [beforeImg, afterImg, logoImg] = await Promise.all([
+                _loadImageAsync(PHOTOS.before || 'logo.png'),
+                _loadImageAsync(PHOTOS.after || 'logo.png'),
+                _loadImageAsync('logo.png')
+            ]);
+
+            // 2. Top Brand Header
+            if (logoImg) {
+                ctx.save();
+                _roundRectPath(ctx, 44, 42, 86, 86, 22);
+                ctx.clip();
+                ctx.drawImage(logoImg, 44, 42, 86, 86);
+                ctx.restore();
+            }
+            ctx.fillStyle = '#FFFFFF';
+            ctx.font = '800 44px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+            ctx.fillText('KiloApp', 150, 88);
+
+            ctx.fillStyle = '#94A3B8';
+            ctx.font = '600 24px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+            ctx.fillText('Öncesi / Sonrası Değişim Kartım', 150, 122);
+
+            // Right header pill
+            _roundRectPath(ctx, 738, 56, 298, 56, 28);
+            ctx.fillStyle = 'rgba(255, 87, 34, 0.22)';
+            ctx.fill();
+            ctx.strokeStyle = '#FF5722';
+            ctx.lineWidth = 2.5;
+            ctx.stroke();
+            ctx.fillStyle = '#FDBA74';
+            ctx.font = '800 22px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText(diff <= 0 ? `🔥 ${diffStr} DEĞİŞİM` : `⚖️ ${diffStr}`, 738 + 149, 92);
+            ctx.textAlign = 'left';
+
+            // 3. Two Full Side-by-Side Photos (Left = BEFORE, Right = AFTER)
+            const photoY = 166;
+            const photoH = 870;
+            const photoW = 492;
+            const leftX = 36;
+            const rightX = 552;
+
+            // Left Photo (ÖNCESİ)
+            _drawCoverImage(ctx, beforeImg, leftX, photoY, photoW, photoH, 30);
+            _roundRectPath(ctx, leftX, photoY, photoW, photoH, 30);
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.28)';
+            ctx.lineWidth = 3;
+            ctx.stroke();
+
+            // Right Photo (SONRASI)
+            _drawCoverImage(ctx, afterImg, rightX, photoY, photoW, photoH, 30);
+            _roundRectPath(ctx, rightX, photoY, photoW, photoH, 30);
+            ctx.strokeStyle = '#10B981';
+            ctx.lineWidth = 4;
+            ctx.stroke();
+
+            // Top Badges inside each photo
+            // ÖNCESİ badge
+            _roundRectPath(ctx, leftX + 20, photoY + 20, 166, 52, 26);
+            ctx.fillStyle = 'rgba(15, 23, 42, 0.82)';
+            ctx.fill();
+            ctx.fillStyle = '#FFFFFF';
+            ctx.font = '800 24px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('ÖNCESİ', leftX + 20 + 83, photoY + 54);
+
+            // SONRASI badge
+            _roundRectPath(ctx, rightX + photoW - 196, photoY + 20, 176, 52, 26);
+            ctx.fillStyle = 'rgba(16, 185, 129, 0.92)';
+            ctx.fill();
+            ctx.fillStyle = '#FFFFFF';
+            ctx.fillText('SONRASI', rightX + photoW - 196 + 88, photoY + 54);
+
+            // Bottom Weight Labels inside each photo
+            ctx.textAlign = 'left';
+            ctx.fillStyle = '#CBD5E1';
+            ctx.font = '700 22px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+            ctx.fillText('BAŞLANGIÇ', leftX + 26, photoY + photoH - 68);
+            ctx.fillStyle = '#FFFFFF';
+            ctx.font = '900 42px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+            ctx.fillText(`${USER.startWeight.toFixed(1)} kg`, leftX + 26, photoY + photoH - 22);
+
+            ctx.textAlign = 'right';
+            ctx.fillStyle = '#A7F3D0';
+            ctx.font = '700 22px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+            ctx.fillText('GÜNCEL', rightX + photoW - 26, photoY + photoH - 68);
+            ctx.fillStyle = '#FFFFFF';
+            ctx.font = '900 42px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+            ctx.fillText(`${latest.toFixed(1)} kg`, rightX + photoW - 26, photoY + photoH - 22);
+
+            // Center Circular Arrow Bridge between Left & Right Photo
+            const midX = W / 2;
+            const midY = photoY + photoH / 2;
+            ctx.beginPath();
+            ctx.arc(midX, midY, 44, 0, Math.PI * 2);
+            ctx.fillStyle = '#0F172A';
+            ctx.fill();
+            ctx.beginPath();
+            ctx.arc(midX, midY, 36, 0, Math.PI * 2);
+            ctx.fillStyle = '#FF5722';
+            ctx.fill();
+            ctx.fillStyle = '#FFFFFF';
+            ctx.font = '900 38px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('➜', midX, midY + 13);
+
+            // 4. Bottom Stats Card + Bridge Link Footer
+            const cardY = 1066;
+            const cardH = 166;
+            _roundRectPath(ctx, 36, cardY, W - 72, cardH, 28);
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.06)';
+            ctx.fill();
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.14)';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+
+            const cols = [
+                { lbl: 'BAŞLANGIÇ', val: `${USER.startWeight.toFixed(1)} kg`, color: '#FFFFFF' },
+                { lbl: 'NET DEĞİŞİM', val: diffStr, color: diff <= 0 ? '#34D399' : '#FB923C' },
+                { lbl: 'HEDEF KİLO', val: `${USER.goalWeight.toFixed(1)} kg`, color: '#FDBA74' }
+            ];
+            const colW = (W - 72) / 3;
+            cols.forEach((c, idx) => {
+                const cx = 36 + colW * idx + colW / 2;
+                ctx.textAlign = 'center';
+                ctx.fillStyle = '#94A3B8';
+                ctx.font = '700 22px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+                ctx.fillText(c.lbl, cx, cardY + 58);
+                ctx.fillStyle = c.color;
+                ctx.font = '900 44px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+                ctx.fillText(c.val, cx, cardY + 122);
+            });
+
+            // Footer CTA Pill
+            ctx.textAlign = 'center';
+            ctx.fillStyle = '#E2E8F0';
+            ctx.font = '700 28px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+            ctx.fillText('📲 Google Play: KiloApp   •   indirimtrendim.com/kiloapp', W / 2, 1296);
+            ctx.textAlign = 'left';
+
+            return canvas.toDataURL('image/jpeg', 0.93);
+        }
+
+        async function shareStoryCard() {
             haptic();
             const latest = getLatestWeight();
             const diff = latest - USER.startWeight;
-            const text = `🔥 KiloApp ile Başarı Hikayem:\n` +
+            const text = `🔥 KiloApp ile Öncesi / Sonrası Değişimim:\n` +
                 `• Başlangıç: ${USER.startWeight.toFixed(1)} kg\n` +
                 `• Şu An: ${latest.toFixed(1)} kg (${diff <= 0 ? '' : '+'}${diff.toFixed(1)} kg)\n` +
                 `• Hedef: ${USER.goalWeight.toFixed(1)} kg\n` +
@@ -3550,13 +3778,43 @@
                 `🌐 Hızlı İndir: https://indirimtrendim.com/kiloapp\n` +
                 `📲 Google Play: https://play.google.com/store/apps/details?id=com.kiloapp.app`;
 
-            if (window.AndroidBridge && window.AndroidBridge.shareProgress) {
-                window.AndroidBridge.shareProgress(text);
-            } else if (navigator.share) {
-                navigator.share({ title: 'KiloApp Gelişimim', text, url: 'https://indirimtrendim.com/kiloapp' }).catch(() => {});
-            } else {
-                navigator.clipboard.writeText(text);
-                showToast('Hikaye metni panoya kopyalandı! 📋');
+            try {
+                showToast('Yan yana Öncesi / Sonrası kartı hazırlanıyor... 📸');
+                const collageDataUrl = await buildSideBySideCollageDataUrl();
+
+                if (window.AndroidBridge && window.AndroidBridge.shareImageWithText) {
+                    window.AndroidBridge.shareImageWithText(collageDataUrl, text);
+                    return;
+                }
+
+                // Web / PWA fallback with File Share API
+                if (navigator.share) {
+                    try {
+                        const res = await fetch(collageDataUrl);
+                        const blob = await res.blob();
+                        const file = new File([blob], 'KiloApp_Oncesi_Sonrasi.jpg', { type: 'image/jpeg' });
+                        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+                            await navigator.share({ title: 'KiloApp Öncesi / Sonrası', text, files: [file] });
+                            return;
+                        }
+                    } catch (_) {}
+                    navigator.share({ title: 'KiloApp Gelişimim', text, url: 'https://indirimtrendim.com/kiloapp' }).catch(() => {});
+                    return;
+                }
+
+                // Desktop browser fallback: download image + copy text
+                const a = document.createElement('a');
+                a.href = collageDataUrl;
+                a.download = 'KiloApp_Oncesi_Sonrasi.jpg';
+                a.click();
+                if (navigator.clipboard) navigator.clipboard.writeText(text).catch(() => {});
+                showToast('Yan yana görsel indirildi ve metin kopyalandı! 📸');
+            } catch (err) {
+                if (window.AndroidBridge && window.AndroidBridge.shareProgress) {
+                    window.AndroidBridge.shareProgress(text);
+                } else {
+                    showToast('Paylaşım hazırlanırken hata oluştu.');
+                }
             }
         }
 

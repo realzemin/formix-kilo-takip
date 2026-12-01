@@ -2,6 +2,7 @@ package com.kiloapp.app;
 
 import android.Manifest;
 import android.annotation.SuppressLint;
+import android.content.ClipData;
 import android.content.ContentResolver;
 import android.content.ContentValues;
 import android.content.Context;
@@ -340,6 +341,79 @@ public class MainActivity extends AppCompatActivity {
                         startActivity(chooser);
                     } catch (Exception e) {
                         Toast.makeText(MainActivity.this, "Paylaşım başlatılamadı.", Toast.LENGTH_SHORT).show();
+                    }
+                });
+            }
+
+            @JavascriptInterface
+            public void shareImageWithText(String base64Image, String captionText) {
+                runOnUiThread(() -> {
+                    try {
+                        if (base64Image == null || base64Image.isEmpty()) {
+                            shareProgress(captionText != null ? captionText : "");
+                            return;
+                        }
+                        String cleanBase64 = base64Image.contains(",") ? base64Image.split(",", 2)[1] : base64Image;
+                        byte[] imgBytes = android.util.Base64.decode(cleanBase64, android.util.Base64.DEFAULT);
+
+                        File shareDir = new File(getCacheDir(), "reports");
+                        if (!shareDir.exists()) shareDir.mkdirs();
+                        String fname = "KiloApp_Oncesi_Sonrasi_" + System.currentTimeMillis() + ".jpg";
+                        File imgFile = new File(shareDir, fname);
+                        try (FileOutputStream fos = new FileOutputStream(imgFile)) {
+                            fos.write(imgBytes);
+                            fos.flush();
+                        }
+
+                        // Also save a copy in Gallery (Pictures/KiloApp) for convenience
+                        try {
+                            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                                ContentValues cv = new ContentValues();
+                                cv.put(MediaStore.Images.Media.DISPLAY_NAME, fname);
+                                cv.put(MediaStore.Images.Media.MIME_TYPE, "image/jpeg");
+                                cv.put(MediaStore.Images.Media.RELATIVE_PATH, Environment.DIRECTORY_PICTURES + "/KiloApp");
+                                Uri galUri = getContentResolver().insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, cv);
+                                if (galUri != null) {
+                                    try (OutputStream os = getContentResolver().openOutputStream(galUri)) {
+                                        if (os != null) {
+                                            os.write(imgBytes);
+                                            os.flush();
+                                        }
+                                    }
+                                }
+                            } else {
+                                File picDir = new File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_PICTURES), "KiloApp");
+                                if (!picDir.exists()) picDir.mkdirs();
+                                File galFile = new File(picDir, fname);
+                                try (FileOutputStream gfos = new FileOutputStream(galFile)) {
+                                    gfos.write(imgBytes);
+                                    gfos.flush();
+                                }
+                                android.media.MediaScannerConnection.scanFile(MainActivity.this, new String[]{galFile.getAbsolutePath()}, null, null);
+                            }
+                        } catch (Exception ignored) {}
+
+                        Uri contentUri = FileProvider.getUriForFile(
+                            MainActivity.this,
+                            getPackageName() + ".fileprovider",
+                            imgFile
+                        );
+
+                        Intent sendIntent = new Intent(Intent.ACTION_SEND);
+                        sendIntent.setType("image/jpeg");
+                        sendIntent.putExtra(Intent.EXTRA_STREAM, contentUri);
+                        if (captionText != null && !captionText.isEmpty()) {
+                            sendIntent.putExtra(Intent.EXTRA_TEXT, captionText);
+                        }
+                        sendIntent.putExtra(Intent.EXTRA_SUBJECT, "KiloApp Öncesi / Sonrası Değişimim");
+                        sendIntent.setClipData(ClipData.newRawUri("KiloApp Öncesi Sonrası", contentUri));
+                        sendIntent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_ACTIVITY_NEW_TASK);
+
+                        Intent chooser = Intent.createChooser(sendIntent, "Öncesi / Sonrası Kartını Paylaş");
+                        chooser.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_ACTIVITY_NEW_TASK);
+                        startActivity(chooser);
+                    } catch (Exception e) {
+                        Toast.makeText(MainActivity.this, "Görsel paylaşım hatası: " + e.getMessage(), Toast.LENGTH_LONG).show();
                     }
                 });
             }
