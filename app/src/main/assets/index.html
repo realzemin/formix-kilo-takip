@@ -3775,8 +3775,8 @@
                 `• Şu An: ${latest.toFixed(1)} kg (${diff <= 0 ? '' : '+'}${diff.toFixed(1)} kg)\n` +
                 `• Hedef: ${USER.goalWeight.toFixed(1)} kg\n` +
                 `Hedefe adım adım yaklaşıyorum! Sen de KiloApp ile başla 💪✨\n\n` +
-                `🌐 Hızlı İndir: https://indirimtrendim.com/kiloapp\n` +
-                `📲 Google Play: https://play.google.com/store/apps/details?id=com.kiloapp.app`;
+                `📲 Google Play: https://play.google.com/store/apps/details?id=com.kiloapp.app\n` +
+                `🌐 Hızlı İndir: https://indirimtrendim.com/kiloapp`;
 
             try {
                 showToast('Yan yana Öncesi / Sonrası kartı hazırlanıyor... 📸');
@@ -4082,8 +4082,8 @@
                 `• VKİ: ${payload.bmi} (${payload.bmiBadge})\n` +
                 `• Hedef Kilo: ${payload.goalWeight}\n\n` +
                 `📄 Detaylı PDF raporu ektedir.\n` +
-                `🌐 KiloApp İndir: https://indirimtrendim.com/kiloapp\n` +
-                `📲 Google Play: https://play.google.com/store/apps/details?id=com.kiloapp.app`;
+                `📲 Google Play: https://play.google.com/store/apps/details?id=com.kiloapp.app\n` +
+                `🌐 Hızlı İndir: https://indirimtrendim.com/kiloapp`;
 
             if (window.AndroidBridge && window.AndroidBridge.shareDoctorReportPdfWhatsApp) {
                 showToast('PDF raporu WhatsApp için hazırlanıyor... 📲');
@@ -4484,8 +4484,8 @@
             const text = `🔥 KiloApp — Akıllı Kilo Takibi, VKİ & Aralıklı Oruç!\n\n` +
                 `Hedefime doğru ilerliyorum! Güncel Kilo: ${latest.toFixed(1)} kg (${diff <= 0 ? '' : '+'}${diff.toFixed(1)} kg)\n` +
                 `Günlük kilo takibi, dinamik VKİ hesaplama, su sayacı, 16:8 aralıklı oruç, önce/sonra fotoğraf stüdyosu ve diyetisyen PDF raporu ile hedefine kolayca ulaş:\n\n` +
-                `🌐 Hızlı İndir: https://indirimtrendim.com/kiloapp\n` +
-                `📲 Google Play: https://play.google.com/store/apps/details?id=com.kiloapp.app`;
+                `📲 Google Play: https://play.google.com/store/apps/details?id=com.kiloapp.app\n` +
+                `🌐 Hızlı İndir: https://indirimtrendim.com/kiloapp`;
 
             if (window.AndroidBridge && window.AndroidBridge.shareProgress) {
                 window.AndroidBridge.shareProgress(text);

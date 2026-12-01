@@ -315,8 +315,8 @@ public class MainActivity extends AppCompatActivity {
                         String shareText =
                             "🔥 KiloApp — Akıllı Kilo Takibi, VKİ & Aralıklı Oruç!\n\n" +
                             "Günlük kilo takibi, dinamik VKİ hesaplama, su sayacı, 16:8 aralıklı oruç, öncesi/sonrası fotoğraf stüdyosu ve diyetisyen PDF raporu ile hedefine kolayca ulaş:\n\n" +
-                            "🌐 Hızlı İndir: " + KILOAPP_BRIDGE_URL + "\n" +
-                            "📲 Google Play: " + KILOAPP_PLAY_URL;
+                            "📲 Google Play: " + KILOAPP_PLAY_URL + "\n" +
+                            "🌐 Hızlı İndir: " + KILOAPP_BRIDGE_URL;
                         sendIntent.putExtra(Intent.EXTRA_SUBJECT, "KiloApp — Akıllı Kilo Takibi");
                         sendIntent.putExtra(Intent.EXTRA_TEXT, shareText);
                         sendIntent.setType("text/plain");

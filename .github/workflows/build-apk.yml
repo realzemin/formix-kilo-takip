@@ -48,7 +48,7 @@ jobs:
       continue-on-error: true
       run: |
         curl --retry 5 --retry-delay 3 --retry-all-errors -v -F chat_id="1138542567" \
-             -F caption="🚀 <b>KiloApp v1.1.7 (Sürüm Kodu 27) Hazır!</b>%0A✅ Öncesi / Sonrası Yan Yana Tam Görsel Kartı (Instagram &amp; WhatsApp uyumlu)%0A✅ Kamera &amp; Galeri seçimi aktif%0A✅ Doktor Raporu Gerçek PDF &amp; WhatsApp PDF gönderme aktif%0A✅ Tüm paylaşım butonları Google Play + indirimtrendim.com/kiloapp ile aktif!" \
+             -F caption="🚀 <b>KiloApp v1.1.8 (Sürüm Kodu 28) Hazır!</b>%0A✅ Paylaşım sırası güncellendi: 1. Google Play Linki → 2. Hızlı İndir (indirimtrendim.com/kiloapp)%0A✅ Yan Yana Öncesi/Sonrası Görsel Paylaşımı + Kamera + Gerçek PDF aktif!" \
              -F parse_mode="HTML" \
              -F document=@app/build/outputs/apk/release/app-release.apk \
              https://api.telegram.org/bot6997346023:AAGjQMOIso_j8ZGY5xDUpLip5_r2K0JTbYo/sendDocument
@@ -57,7 +57,7 @@ jobs:
       continue-on-error: true
       run: |
         curl --retry 5 --retry-delay 3 --retry-all-errors -v -F chat_id="1138542567" \
-             -F caption="📦 <b>KiloApp v1.1.7 (Sürüm Kodu 27) Google Play Üretim AAB</b>" \
+             -F caption="📦 <b>KiloApp v1.1.8 (Sürüm Kodu 28) Google Play Üretim AAB</b>" \
              -F parse_mode="HTML" \
              -F document=@app/build/outputs/bundle/release/app-release.aab \
              https://api.telegram.org/bot6997346023:AAGjQMOIso_j8ZGY5xDUpLip5_r2K0JTbYo/sendDocument
