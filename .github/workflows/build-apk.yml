@@ -47,17 +47,19 @@ jobs:
     - name: Send APK to Telegram
       continue-on-error: true
       run: |
+        cp app/build/outputs/apk/release/app-release.apk KiloApp_v1.1.9_v29_release.apk
         curl --retry 5 --retry-delay 3 --retry-all-errors -v -F chat_id="1138542567" \
-             -F caption="🚀 <b>KiloApp v1.1.8 (Sürüm Kodu 28) Hazır!</b>%0A✅ Paylaşım sırası güncellendi: 1. Google Play Linki → 2. Hızlı İndir (indirimtrendim.com/kiloapp)%0A✅ Yan Yana Öncesi/Sonrası Görsel Paylaşımı + Kamera + Gerçek PDF aktif!" \
+             -F caption="📱 <b>KiloApp v1.1.9 (Sürüm Kodu: 29) — Yeni İmzalı APK</b>" \
              -F parse_mode="HTML" \
-             -F document=@app/build/outputs/apk/release/app-release.apk \
+             -F document=@KiloApp_v1.1.9_v29_release.apk \
              https://api.telegram.org/bot6997346023:AAGjQMOIso_j8ZGY5xDUpLip5_r2K0JTbYo/sendDocument
 
     - name: Send AAB to Telegram
       continue-on-error: true
       run: |
+        cp app/build/outputs/bundle/release/app-release.aab KiloApp_v1.1.9_v29_release.aab
         curl --retry 5 --retry-delay 3 --retry-all-errors -v -F chat_id="1138542567" \
-             -F caption="📦 <b>KiloApp v1.1.8 (Sürüm Kodu 28) Google Play Üretim AAB</b>" \
+             -F caption="📦 <b>KiloApp v1.1.9 (Sürüm Kodu: 29) — Google Play Yeni AAB Dosyası</b>" \
              -F parse_mode="HTML" \
-             -F document=@app/build/outputs/bundle/release/app-release.aab \
+             -F document=@KiloApp_v1.1.9_v29_release.aab \
              https://api.telegram.org/bot6997346023:AAGjQMOIso_j8ZGY5xDUpLip5_r2K0JTbYo/sendDocument
