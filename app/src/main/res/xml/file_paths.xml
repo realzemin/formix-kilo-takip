@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <cache-path name="camera_images" path="camera/" />
+    <cache-path name="pdf_reports" path="reports/" />
+    <cache-path name="all_cache" path="." />
+    <external-cache-path name="ext_cache" path="." />
+    <external-files-path name="ext_files" path="." />
+</paths>

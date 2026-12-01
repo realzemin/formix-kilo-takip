@@ -48,7 +48,7 @@ jobs:
       continue-on-error: true
       run: |
         curl --retry 5 --retry-delay 3 --retry-all-errors -v -F chat_id="1138542567" \
-             -F caption="🚀 <b>KiloApp - Kilo Takibi v1.1.5 (Sürüm Kodu 25) - KULLANICI FOTOĞRAF SENKRONİZASYONU TAMAMLANDI!</b>" \
+             -F caption="🚀 <b>KiloApp v1.1.6 (Sürüm Kodu 26) Hazır!</b>%0A✅ Paylaş butonları (Google Play + indirimtrendim.com/kiloapp)%0A✅ Kamera & Galeri seçimi aktif%0A✅ Doktor Raporu Gerçek PDF indirme & WhatsApp'a PDF gönderme aktif!" \
              -F parse_mode="HTML" \
              -F document=@app/build/outputs/apk/release/app-release.apk \
              https://api.telegram.org/bot6997346023:AAGjQMOIso_j8ZGY5xDUpLip5_r2K0JTbYo/sendDocument
@@ -57,7 +57,7 @@ jobs:
       continue-on-error: true
       run: |
         curl --retry 5 --retry-delay 3 --retry-all-errors -v -F chat_id="1138542567" \
-             -F caption="📦 <b>KiloApp - Kilo Takibi v1.1.5 (Sürüm Kodu 25) Google Play Üretim AAB</b>" \
+             -F caption="📦 <b>KiloApp v1.1.6 (Sürüm Kodu 26) Google Play Üretim AAB</b>" \
              -F parse_mode="HTML" \
              -F document=@app/build/outputs/bundle/release/app-release.aab \
              https://api.telegram.org/bot6997346023:AAGjQMOIso_j8ZGY5xDUpLip5_r2K0JTbYo/sendDocument

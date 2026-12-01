@@ -2124,7 +2124,7 @@
                     <h4>KiloApp'i Paylaş</h4>
                     <p>Arkadaşlarınla paylaş, birlikte sağlıklı ve fit kalalım!</p>
                 </div>
-                <button class="home-share-action">Paylaş ➜</button>
+                <button type="button" class="home-share-action" onclick="event.stopPropagation(); shareAppGeneral()">Paylaş ➜</button>
             </div>
 
             <!-- Recent Entries Heading -->
@@ -3542,16 +3542,18 @@
             haptic();
             const latest = getLatestWeight();
             const diff = latest - USER.startWeight;
-            const text = `🔥 Kilo App ile Başarı Hikayem:\n` +
+            const text = `🔥 KiloApp ile Başarı Hikayem:\n` +
                 `• Başlangıç: ${USER.startWeight.toFixed(1)} kg\n` +
                 `• Şu An: ${latest.toFixed(1)} kg (${diff <= 0 ? '' : '+'}${diff.toFixed(1)} kg)\n` +
                 `• Hedef: ${USER.goalWeight.toFixed(1)} kg\n` +
-                `Hedefe adım adım yaklaşıyorum! Sen de Kilo App ile başla 💪✨`;
+                `Hedefe adım adım yaklaşıyorum! Sen de KiloApp ile başla 💪✨\n\n` +
+                `🌐 Hızlı İndir: https://indirimtrendim.com/kiloapp\n` +
+                `📲 Google Play: https://play.google.com/store/apps/details?id=com.kiloapp.app`;
 
             if (window.AndroidBridge && window.AndroidBridge.shareProgress) {
                 window.AndroidBridge.shareProgress(text);
             } else if (navigator.share) {
-                navigator.share({ title: 'Kilo App Gelişimim', text }).catch(() => {});
+                navigator.share({ title: 'KiloApp Gelişimim', text, url: 'https://indirimtrendim.com/kiloapp' }).catch(() => {});
             } else {
                 navigator.clipboard.writeText(text);
                 showToast('Hikaye metni panoya kopyalandı! 📋');
@@ -3745,10 +3747,67 @@
             document.getElementById('doctorReportModal').classList.remove('active');
         }
 
+        function buildDoctorReportPayload() {
+            const latest = getLatestWeight();
+            const diff = latest - USER.startWeight;
+            const hMeter = USER.height / 100;
+            const bmi = (latest / (hMeter * hMeter)).toFixed(1);
+            const bmiBadgeEl = document.getElementById('dispBmiBadge');
+            const bmiBadge = bmiBadgeEl ? bmiBadgeEl.innerText : '';
+
+            const groups = {};
+            WEIGHT_LOGS.forEach(log => {
+                const ym = log.date.substring(0, 7);
+                if (!groups[ym]) groups[ym] = [];
+                groups[ym].push(log);
+            });
+            const sortedMonths = Object.keys(groups).sort((a, b) => b.localeCompare(a));
+            const months = sortedMonths.map(ym => {
+                const logs = groups[ym].sort((a, b) => a.date.localeCompare(b.date));
+                const parts = ym.split('-');
+                const mName = new Date(parseInt(parts[0]), parseInt(parts[1]) - 1, 1)
+                    .toLocaleDateString('tr-TR', { month: 'short', year: 'numeric' });
+                const firstW = logs[0].weight;
+                const lastW = logs[logs.length - 1].weight;
+                const mDiff = lastW - firstW;
+                return {
+                    month: mName,
+                    start: `${firstW.toFixed(1)} kg`,
+                    end: `${lastW.toFixed(1)} kg`,
+                    diff: `${mDiff <= 0 ? '' : '+'}${mDiff.toFixed(1)} kg`,
+                    isLoss: mDiff <= 0
+                };
+            });
+
+            return {
+                dateStr: new Date().toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' }),
+                name: USER.name || 'Danışan',
+                age: String(USER.age || '-'),
+                height: `${USER.height} cm`,
+                bmi: bmi,
+                bmiBadge: bmiBadge,
+                startWeight: `${USER.startWeight.toFixed(1)} kg`,
+                currentWeight: `${latest.toFixed(1)} kg`,
+                goalWeight: `${USER.goalWeight.toFixed(1)} kg`,
+                netChange: `${diff <= 0 ? '' : '+'}${diff.toFixed(1)} kg`,
+                isLossOrStable: diff <= 0,
+                waist: String(MEASUREMENTS.waist || '-'),
+                hips: String(MEASUREMENTS.hips || '-'),
+                chest: String(MEASUREMENTS.chest || '-'),
+                arm: String(MEASUREMENTS.arm || '-'),
+                waterInfo: `${TODAY_WATER || 0} / ${USER.waterTarget || 2200} ml`,
+                months: months
+            };
+        }
+
         function printReportDoc() {
             haptic();
-            if (window.AndroidBridge && window.AndroidBridge.printPdf) {
-                window.AndroidBridge.printPdf('Kilo_App_Saglik_Raporu');
+            const payload = buildDoctorReportPayload();
+            if (window.AndroidBridge && window.AndroidBridge.downloadDoctorReportPdf) {
+                showToast('PDF raporu hazırlanıyor... 📄');
+                window.AndroidBridge.downloadDoctorReportPdf(JSON.stringify(payload));
+            } else if (window.AndroidBridge && window.AndroidBridge.printPdf) {
+                window.AndroidBridge.printPdf('KiloApp_Saglik_Raporu');
             } else {
                 window.print();
             }
@@ -3756,24 +3815,25 @@
 
         function shareDoctorReportText() {
             haptic();
-            const latest = getLatestWeight();
-            const diff = latest - USER.startWeight;
-            const hMeter = USER.height / 100;
-            const bmi = (latest / (hMeter * hMeter)).toFixed(1);
+            const payload = buildDoctorReportPayload();
+            const text = `📋 KİLO APP DİYETİSYEN & SAĞLIK RAPORU\n` +
+                `• Danışan: ${payload.name} (${payload.age} yaş, ${payload.height})\n` +
+                `• Başlangıç: ${payload.startWeight}\n` +
+                `• Güncel Kilo: ${payload.currentWeight}\n` +
+                `• Net Değişim: ${payload.netChange}\n` +
+                `• VKİ: ${payload.bmi} (${payload.bmiBadge})\n` +
+                `• Hedef Kilo: ${payload.goalWeight}\n\n` +
+                `📄 Detaylı PDF raporu ektedir.\n` +
+                `🌐 KiloApp İndir: https://indirimtrendim.com/kiloapp\n` +
+                `📲 Google Play: https://play.google.com/store/apps/details?id=com.kiloapp.app`;
 
-            const text = `📋 KİLO APP DİYETİSYEN SAĞLIK RAPORU\n` +
-                `• Danışan: ${USER.name} (${USER.age} yaş, ${USER.height} cm)\n` +
-                `• Başlangıç: ${USER.startWeight.toFixed(1)} kg\n` +
-                `• Güncel Kilo: ${latest.toFixed(1)} kg\n` +
-                `• Net Değişim: ${diff <= 0 ? '' : '+'}${diff.toFixed(1)} kg\n` +
-                `• VKİ: ${bmi} (${document.getElementById('dispBmiBadge').innerText})\n` +
-                `• Hedef Kilo: ${USER.goalWeight.toFixed(1)} kg\n\n` +
-                `Kilo App üzerinden oluşturuldu. ✨`;
-
-            if (window.AndroidBridge && window.AndroidBridge.shareProgress) {
+            if (window.AndroidBridge && window.AndroidBridge.shareDoctorReportPdfWhatsApp) {
+                showToast('PDF raporu WhatsApp için hazırlanıyor... 📲');
+                window.AndroidBridge.shareDoctorReportPdfWhatsApp(JSON.stringify(payload), text);
+            } else if (window.AndroidBridge && window.AndroidBridge.shareProgress) {
                 window.AndroidBridge.shareProgress(text);
             } else if (navigator.share) {
-                navigator.share({ title: 'Kilo App Sağlık Raporu', text }).catch(() => {});
+                navigator.share({ title: 'KiloApp Sağlık Raporu', text, url: 'https://indirimtrendim.com/kiloapp' }).catch(() => {});
             } else {
                 navigator.clipboard.writeText(text);
                 showToast('Rapor metni kopyalandı! WhatsApp ile yapıştırabilirsiniz.');
@@ -4163,18 +4223,19 @@
             }
             const latest = getLatestWeight();
             const diff = latest - USER.startWeight;
-            const text = `🔥 KiloApp - Sağlıklı Kilo Takibi & Fit Yaşam!\n\n` +
+            const text = `🔥 KiloApp — Akıllı Kilo Takibi, VKİ & Aralıklı Oruç!\n\n` +
                 `Hedefime doğru ilerliyorum! Güncel Kilo: ${latest.toFixed(1)} kg (${diff <= 0 ? '' : '+'}${diff.toFixed(1)} kg)\n` +
-                `Günlük kilo takibi, dinamik VKİ hesaplama, su sayacı, aralıklı oruç ve önce/sonra fotoğraf stüdyosu ile hedefine kolayca ulaş:\n` +
+                `Günlük kilo takibi, dinamik VKİ hesaplama, su sayacı, 16:8 aralıklı oruç, önce/sonra fotoğraf stüdyosu ve diyetisyen PDF raporu ile hedefine kolayca ulaş:\n\n` +
+                `🌐 Hızlı İndir: https://indirimtrendim.com/kiloapp\n` +
                 `📲 Google Play: https://play.google.com/store/apps/details?id=com.kiloapp.app`;
 
             if (window.AndroidBridge && window.AndroidBridge.shareProgress) {
                 window.AndroidBridge.shareProgress(text);
             } else if (navigator.share) {
                 navigator.share({
-                    title: 'KiloApp - Kilo Takibi',
+                    title: 'KiloApp — Akıllı Kilo Takibi',
                     text: text,
-                    url: 'https://play.google.com/store/apps/details?id=com.kiloapp.app'
+                    url: 'https://indirimtrendim.com/kiloapp'
                 }).catch(() => {});
             } else {
                 navigator.clipboard.writeText(text);
@@ -4185,8 +4246,10 @@
         function openSponsoredAction() {
             haptic();
             showToast('İndirim Trendim fırsatlarına yönlendiriliyor... 🛍️');
-            if (window.AndroidBridge && window.AndroidBridge.shareProgress) {
-                // If user provides custom URL, open browser
+            if (window.AndroidBridge && window.AndroidBridge.openExternalUrl) {
+                window.AndroidBridge.openExternalUrl('https://indirimtrendim.com');
+            } else {
+                window.open('https://indirimtrendim.com', '_blank');
             }
         }
 
