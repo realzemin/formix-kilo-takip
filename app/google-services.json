@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "811329775318",
+    "project_id": "kiloapp-bbd15",
+    "storage_bucket": "kiloapp-bbd15.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:811329775318:android:4d283d7c45515a13c04b77",
+        "android_client_info": {
+          "package_name": "com.kiloapp.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDfBXwNx5DTYSFOwpcMKQGFt8Ob-fI-GFA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

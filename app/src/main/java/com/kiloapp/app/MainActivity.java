@@ -58,6 +58,8 @@ import com.google.android.gms.ads.AdSize;
 import com.google.android.gms.ads.AdView;
 import com.google.android.gms.ads.LoadAdError;
 import com.google.android.gms.ads.MobileAds;
+import com.onesignal.Continue;
+import com.onesignal.OneSignal;
 
 import org.json.JSONArray;
 import org.json.JSONObject;
@@ -238,6 +240,11 @@ public class MainActivity extends AppCompatActivity {
 
         MobileAds.initialize(this, initializationStatus -> {});
         loadBannerAd();
+
+        // OneSignal & Android 13+ Bildirim İzni
+        try {
+            OneSignal.getNotifications().requestPermission(true, Continue.with(r -> {}));
+        } catch (Exception ignored) {}
 
         WebSettings ws = webView.getSettings();
         ws.setJavaScriptEnabled(true);
