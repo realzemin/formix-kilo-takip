@@ -38,7 +38,9 @@ import android.webkit.WebViewClient;
 import android.widget.FrameLayout;
 import android.widget.Toast;
 
+import androidx.activity.EdgeToEdge;
 import androidx.activity.OnBackPressedCallback;
+import androidx.activity.SystemBarStyle;
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AlertDialog;
@@ -47,9 +49,7 @@ import androidx.core.content.ContextCompat;
 import androidx.core.content.FileProvider;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
-import androidx.core.view.WindowInsetsControllerCompat;
 import androidx.webkit.WebViewAssetLoader;
 
 import com.google.android.gms.ads.AdListener;
@@ -209,11 +209,13 @@ public class MainActivity extends AppCompatActivity {
     @SuppressLint({"SetJavaScriptEnabled", "JavascriptInterface"})
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        // Android 15/16 modern Edge-to-Edge
+        EdgeToEdge.enable(
+            this,
+            SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT),
+            SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT)
+        );
         super.onCreate(savedInstanceState);
-
-        WindowCompat.setDecorFitsSystemWindows(getWindow(), false);
-        getWindow().setStatusBarColor(Color.parseColor("#FFFFFF"));
-        getWindow().setNavigationBarColor(Color.parseColor("#FFFFFF"));
 
         setContentView(R.layout.activity_main);
 
@@ -225,14 +227,6 @@ public class MainActivity extends AppCompatActivity {
             v.setPadding(insets.left, insets.top, insets.right, insets.bottom);
             return windowInsets;
         });
-
-        try {
-            WindowInsetsControllerCompat insetsController = WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView());
-            if (insetsController != null) {
-                insetsController.setAppearanceLightStatusBars(true);
-                insetsController.setAppearanceLightNavigationBars(true);
-            }
-        } catch (Exception ignored) {}
 
         prefs = getSharedPreferences("KiloAppData", Context.MODE_PRIVATE);
         webView = findViewById(R.id.webView);

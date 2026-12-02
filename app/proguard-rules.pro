@@ -1,4 +1,9 @@
-# Add project specific ProGuard rules here.
+# Preserve WebView JavascriptInterface methods
 -keepclassmembers class * {
     @android.webkit.JavascriptInterface <methods>;
 }
+-keepattributes *Annotation*,JavascriptInterface
+
+# Suppress optional library warnings while letting R8 optimize & obfuscate
+-dontwarn com.onesignal.**
+-dontwarn com.google.android.gms.ads.**
